@@ -24,3 +24,7 @@ node_modules
 
 # Firebase key file
 *firebase-adminsdk*.json
+
+# Editor swap files (can contain keys)
+*.swp
+*.swo
