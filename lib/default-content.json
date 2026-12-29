@@ -11,7 +11,7 @@
     "heroHighlight": "Contracting Solutions",
     "heroTitleEnd": "Across the UAE",
     "heroText": "From foundation to finish — we move, we build, we clear. STGC delivers safe, efficient, and professional services in logistics, demolition, and industrial operations across the UAE.",
-    "heroImage": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
+    "heroImage": "/brand/hero.webp",
     "stats": [
       {
         "value": "5+",
@@ -69,7 +69,7 @@
         "Main contractors needing support",
         "Businesses upgrading premises"
       ],
-      "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop"
+      "image": "/brand/site.webp"
     },
     {
       "slug": "demolition-debris-cleaning",
@@ -104,7 +104,7 @@
         "Retail and mall refurbishments",
         "Contractors preparing a site"
       ],
-      "image": "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?q=80&w=1600&auto=format&fit=crop"
+      "image": "/brand/fit-out.webp"
     },
     {
       "slug": "interior-fit-out",
@@ -139,7 +139,7 @@
         "Home renovations",
         "Teams receiving imported furniture"
       ],
-      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop"
+      "image": "/brand/interior.webp"
     },
     {
       "slug": "transport-logistics",
@@ -174,7 +174,7 @@
         "Importers and warehouses",
         "Equipment owners and rental firms"
       ],
-      "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop"
+      "image": "/brand/truck.webp"
     },
     {
       "slug": "relocation",
@@ -209,7 +209,7 @@
         "Families moving home",
         "Facility and operations managers"
       ],
-      "image": "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?q=80&w=1600&auto=format&fit=crop"
+      "image": "/brand/sign.webp"
     }
   ],
   "projects": [

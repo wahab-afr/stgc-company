@@ -37,7 +37,7 @@ export function PictureField({ label, name, defaultValue, hint }: { label: strin
       <input type="hidden" name={name} value={value} />
       <input type="file" aria-label={label} accept="image/jpeg,image/png,image/webp" onChange={(e) => choose(e.currentTarget)} className={fileClass} />
       {value && <Button type="button" variant="ghost" size="sm" onClick={() => setValue("")}>Remove</Button>}
-      <p className={error ? "text-xs text-red-400" : "text-xs text-muted-foreground"}>{error || hint}</p>
+      <p className={error ? "text-xs text-red-600" : "text-xs text-muted-foreground"}>{error || hint}</p>
     </div>
   )
 }

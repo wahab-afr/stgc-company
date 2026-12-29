@@ -4,6 +4,7 @@ import { useContent } from "@/components/content-provider"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, Phone } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { telHref } from "@/lib/types"
 import Link from "next/link"
@@ -35,36 +36,24 @@ export function Navbar() {
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-lg"
-          : "bg-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
+          : "bg-background/80 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-4">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-12 h-12 bg-primary rounded flex items-center justify-center">
-              <span className="font-serif text-xl font-bold text-primary-foreground">
-                STGC
-              </span>
-            </div>
-            <div className="hidden sm:block">
-              <p className="font-serif text-lg font-bold text-foreground leading-tight">
-                STGC
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Transport & Contracting
-              </p>
-            </div>
+          <Link href="/" aria-label="STGC home" className="shrink-0">
+            <Logo className="h-12 sm:h-14" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className="py-2 text-sm font-medium text-foreground/80 hover:text-brand transition-colors"
               >
                 {link.label}
               </Link>
@@ -72,24 +61,25 @@ export function Navbar() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-5">
             <a
               href={telHref(settings.phone)}
-              className="flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="flex items-center gap-2 py-2 text-sm text-muted-foreground hover:text-brand transition-colors"
             >
               <Phone className="w-4 h-4" />
               <span>{settings.phone}</span>
             </a>
-            <Button asChild>
+            <Button asChild size="lg" className="rounded-full font-semibold">
               <Link href="/#contact">Get a Quote</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="-mr-2 lg:hidden p-2 text-foreground"
+            className="-mr-2 xl:hidden p-2 text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -107,7 +97,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background border-b border-border"
+            className="xl:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background border-b border-border"
           >
             <div className="container mx-auto px-4 py-4">
               <div className="flex flex-col gap-4">
@@ -115,7 +105,7 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
+                    className="text-sm font-medium text-foreground/80 hover:text-brand transition-colors py-2"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
@@ -124,7 +114,7 @@ export function Navbar() {
                 <div className="pt-4 border-t border-border">
                   <a
                     href={telHref(settings.phone)}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-2 py-2"
+                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-brand transition-colors mb-2 py-2"
                   >
                     <Phone className="w-4 h-4" />
                     <span>{settings.phone}</span>

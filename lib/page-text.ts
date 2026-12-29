@@ -54,7 +54,7 @@ export type PageText = Record<TextKey, string> & { whyImage: string; features: I
 
 export const defaultPage: PageText = {
   ...(Object.fromEntries(pageFields.flatMap((s) => s.fields.map(([key, , value]) => [key, value]))) as Record<TextKey, string>),
-  whyImage: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1200",
+  whyImage: "/brand/engineer.webp",
   features: [
     { title: "Reliability", description: "Our fleet is always in top condition with experienced management and a reliable transport network." },
     { title: "On-Time Completion", description: "We consistently deliver projects on time through strong planning, teamwork, and efficient operations." },

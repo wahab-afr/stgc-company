@@ -90,7 +90,7 @@ export function DocumentViewer({ doc, images }: { doc: Doc; images: { logo: stri
 
   return (
     <>
-      <Link href="/dashboard/history" className="mb-2 inline-flex items-center gap-2 py-1 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="size-4" /> Document History</Link>
+      <Link href="/dashboard/history" className="mb-2 inline-flex items-center gap-2 py-1 text-sm text-muted-foreground hover:text-brand"><ArrowLeft className="size-4" /> Document History</Link>
       <h1 className="mb-4 font-serif text-3xl font-bold">{label}</h1>
       <div className="mb-4 flex flex-wrap gap-2">
         <Button onClick={print} disabled={!file}><Printer /> Print</Button>
@@ -105,10 +105,10 @@ export function DocumentViewer({ doc, images }: { doc: Doc; images: { logo: stri
             if (result?.error) setMessage(result.error)
           }}
         >
-          <Trash2 className="text-red-400" /> Delete
+          <Trash2 className="text-red-600" /> Delete
         </Button>
       </div>
-      {message && <p role="status" className="mb-4 text-sm text-primary">{message}</p>}
+      {message && <p role="status" className="mb-4 text-sm text-brand">{message}</p>}
       {file && pages ? (
         <>
           {pages.length === 0 && <p className="text-muted-foreground">Your PDF is ready. Tap Download PDF to open it.</p>}

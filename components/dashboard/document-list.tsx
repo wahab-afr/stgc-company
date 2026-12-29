@@ -33,7 +33,7 @@ export function DocumentList({ docs }: { docs: Doc[] }) {
               return (
                 <li key={d.id} className="flex items-center rounded-xl border border-border bg-card pr-2 transition-colors hover:border-primary">
                   <Link href={`/dashboard/documents/${d.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 p-4 sm:flex-nowrap">
-                    <span className="hidden size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary sm:grid"><Icon className="size-5" /></span>
+                    <span className="hidden size-10 shrink-0 place-items-center rounded-lg bg-soft text-brand sm:grid"><Icon className="size-5" /></span>
                     <span className="w-full min-w-0 sm:flex-1">
                       <span className="block font-medium wrap-anywhere">{name}</span>
                       <span className="block text-sm wrap-anywhere">{d.party.name}</span>
@@ -42,7 +42,7 @@ export function DocumentList({ docs }: { docs: Doc[] }) {
                         {d.updatedAt && ` · Edited ${dayOf(d.updatedAt) === day ? "" : `${longDate(dayOf(d.updatedAt))}, `}${clock(d.updatedAt)}`}
                       </span>
                     </span>
-                    <span className="whitespace-nowrap font-medium tabular-nums text-primary sm:text-foreground">AED {money(totals(d).total)}</span>
+                    <span className="whitespace-nowrap font-medium tabular-nums ">AED {money(totals(d).total)}</span>
                   </Link>
                   <Button asChild variant="ghost" size="sm" className="h-10 shrink-0">
                     <Link href={`/dashboard/documents/${d.id}/edit`} aria-label={`Open form of ${name}`}><Pencil /><span className="hidden sm:inline">Open form</span></Link>

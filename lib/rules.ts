@@ -34,7 +34,7 @@ export const settingsRules = {
   heroHighlight: may("Headline (highlighted part)", { max: 150 }),
   heroTitleEnd: may("Headline (last part)", { max: 150 }),
   heroText: need("Intro text", { kind: "name", ...long }),
-  heroImage: need("Background photo", { kind: "image", max: 1000 }),
+  heroImage: need("Main picture", { kind: "image", max: 1000 }),
   facebook: may("Facebook", { kind: "url" }),
   twitter: may("Twitter", { kind: "url" }),
   linkedin: may("LinkedIn", { kind: "url" }),

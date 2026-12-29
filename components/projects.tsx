@@ -12,7 +12,7 @@ export function Projects() {
   const visible = projects.filter((p) => filter === "All" || p.category.includes(filter))
 
   return (
-    <section id="projects" className="bg-background py-24">
+    <section id="projects" className="scroll-mt-16 bg-background py-24">
       <div className="container mx-auto px-4">
         <SectionHeading
           eyebrow={page.projectsEyebrow}
@@ -26,10 +26,10 @@ export function Projects() {
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${
                 filter === f
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+                  : "border-border hover:border-primary hover:bg-soft"
               }`}
             >
               {f}

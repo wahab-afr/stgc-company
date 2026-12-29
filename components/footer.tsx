@@ -3,6 +3,8 @@
 import { useContent } from "@/components/content-provider"
 import { motion } from "framer-motion"
 import { telHref } from "@/lib/types"
+import { Logo } from "@/components/logo"
+import { Skyline } from "@/components/skyline"
 import Link from "next/link"
 import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react"
 
@@ -30,8 +32,8 @@ export function Footer() {
     { icon: Instagram, href: settings.instagram, label: "Instagram" },
   ].filter((s) => s.href)
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="container mx-auto px-4 py-16">
+    <footer className="dark relative overflow-hidden border-b-[14px] border-primary bg-background text-foreground">
+      <div className="container relative z-10 mx-auto px-4 pb-8 pt-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <motion.div
@@ -40,21 +42,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <Link href="/" className="flex items-center gap-2 mb-6">
-              <div className="w-12 h-12 bg-primary rounded flex items-center justify-center">
-                <span className="font-serif text-xl font-bold text-primary-foreground">
-                  STGC
-                </span>
-              </div>
-              <div>
-                <p className="font-serif text-lg font-bold text-foreground leading-tight">
-                  STGC
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Transport & Contracting
-                </p>
-              </div>
-            </Link>
+            <Link href="/" aria-label="STGC home" className="mb-6 inline-block"><Logo light className="h-16" /></Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">{page.footerText}</p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -77,7 +65,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h4 className="font-serif text-lg font-bold text-foreground mb-6">
+            <h4 className="mb-5 font-serif text-lg font-semibold">
               Our Services
             </h4>
             <ul className="space-y-1">
@@ -85,7 +73,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
+                    className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -101,7 +89,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h4 className="font-serif text-lg font-bold text-foreground mb-6">
+            <h4 className="mb-5 font-serif text-lg font-semibold">
               Company
             </h4>
             <ul className="space-y-1">
@@ -109,7 +97,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
+                    className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -125,7 +113,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <h4 className="font-serif text-lg font-bold text-foreground mb-6">
+            <h4 className="mb-5 font-serif text-lg font-semibold">
               Contact Us
             </h4>
             <div className="space-y-4 text-sm">
@@ -136,14 +124,14 @@ export function Footer() {
               <div className="text-muted-foreground">
                 <span className="block text-foreground font-medium">Phone:</span>
                 {[settings.phone, settings.phone2].filter(Boolean).map((phone) => (
-                  <a key={phone} href={telHref(phone)} className="block py-1.5 hover:text-primary transition-colors">
+                  <a key={phone} href={telHref(phone)} className="block py-1.5 hover:text-brand transition-colors">
                     {phone}
                   </a>
                 ))}
               </div>
               <p className="text-muted-foreground">
                 <span className="block text-foreground font-medium">Email:</span>
-                <a href={`mailto:${settings.email}`} className="block break-words py-1.5 hover:text-primary transition-colors">
+                <a href={`mailto:${settings.email}`} className="block break-words py-1.5 hover:text-brand transition-colors">
                   {settings.email}
                 </a>
               </p>
@@ -152,7 +140,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-14 pt-7 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} STGC. All rights reserved.
           </p>
@@ -161,7 +149,7 @@ export function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
+                className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
               >
                 {link.label}
               </Link>
@@ -169,6 +157,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <Skyline className="mx-auto -mb-0.5 mt-4 block w-full max-w-6xl px-4 text-primary" />
     </footer>
   )
 }

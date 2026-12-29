@@ -73,7 +73,7 @@ export function check(raw: string, rule: Rule): string | null {
     case "website":
       return /^(https?:\/\/)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(\/\S*)?$/.test(value) ? null : "Enter a valid website, e.g. www.company.com"
     case "image":
-      return /^(https:\/\/|\/uploads\/)[^\s'"()\\]+$/.test(value) ? null : "Upload a photo."
+      return /^(https:\/\/|\/uploads\/|\/brand\/)[^\s'"()\\]+$/.test(value) ? null : "Upload a photo."
     case "amount":
       if (!/^\d{1,9}(\.\d{1,2})?$/.test(value)) return "Enter a number, e.g. 1500 or 1500.50"
       return rule.positive && number <= 0 ? `${label} must be more than zero.` : null

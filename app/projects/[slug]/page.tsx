@@ -40,12 +40,12 @@ export default async function ProjectPage({ params }: Props) {
         text={project.description}
       />
 
-      <div className="border-y border-border bg-card">
+      <div className="bg-muted">
         <dl className="container mx-auto flex flex-wrap gap-x-16 gap-y-6 px-4 py-8">
           {facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse">
               <dt className="text-sm capitalize text-muted-foreground">{f.label}</dt>
-              <dd className="font-serif text-3xl font-bold text-primary">{f.value}</dd>
+              <dd className="font-serif text-3xl font-semibold text-brand">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -54,20 +54,20 @@ export default async function ProjectPage({ params }: Props) {
       <section className="py-20">
         <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[1fr_360px]">
           <div>
-            <h2 className="font-serif text-3xl font-bold">Scope of work</h2>
+            <h2 className="font-serif text-3xl font-semibold">Scope of work</h2>
             <ul className="mt-6 space-y-3">
               {project.scope.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-lg text-muted-foreground">
-                  <CheckCircle2 className="size-5 shrink-0 text-primary" />{item}
+                  <CheckCircle2 className="size-5 shrink-0 text-brand" />{item}
                 </li>
               ))}
             </ul>
 
-            <h2 className="mt-12 font-serif text-3xl font-bold">Site conditions</h2>
+            <h2 className="mt-12 font-serif text-3xl font-semibold">Site conditions</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {project.challenges.map((c) => (
-                <div key={c.title} className="rounded-xl border border-border/60 bg-card p-6">
-                  <h3 className="font-serif text-lg font-bold">{c.title}</h3>
+                <div key={c.title} className="rounded-2xl bg-muted p-6">
+                  <h3 className="font-serif text-lg font-semibold">{c.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
                 </div>
               ))}
@@ -75,15 +75,15 @@ export default async function ProjectPage({ params }: Props) {
 
             {used.length > 0 && (
               <>
-                <h2 className="mt-12 font-serif text-3xl font-bold">Services involved</h2>
+                <h2 className="mt-12 font-serif text-3xl font-semibold">Services involved</h2>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {used.map((s) => (
                     <Link
                       key={s.slug}
                       href={`/services/${s.slug}`}
-                      className="flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm transition-colors hover:border-primary hover:text-primary"
+                      className="flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm transition-colors hover:border-primary hover:text-brand"
                     >
-                      <ServiceIcon name={s.icon} className="size-4 text-primary" />{s.title}
+                      <ServiceIcon name={s.icon} className="size-4 text-brand" />{s.title}
                     </Link>
                   ))}
                 </div>
@@ -97,13 +97,13 @@ export default async function ProjectPage({ params }: Props) {
 
       <nav aria-label="More projects" className="border-t border-border">
         <div className="container mx-auto grid gap-4 px-4 py-10 sm:grid-cols-2">
-          <Link href={`/projects/${previous.slug}`} className="group rounded-xl border border-border/60 p-6 hover:border-primary">
+          <Link href={`/projects/${previous.slug}`} className="group rounded-2xl border border-border p-6 hover:border-primary">
             <span className="flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft className="size-4" />Previous project</span>
-            <span className="mt-2 block font-serif text-lg font-bold group-hover:text-primary">{previous.title}</span>
+            <span className="mt-2 block font-serif text-lg font-semibold group-hover:text-brand">{previous.title}</span>
           </Link>
-          <Link href={`/projects/${next.slug}`} className="group rounded-xl border border-border/60 p-6 text-right hover:border-primary">
+          <Link href={`/projects/${next.slug}`} className="group rounded-2xl border border-border p-6 text-right hover:border-primary">
             <span className="flex items-center justify-end gap-2 text-sm text-muted-foreground">Next project<ArrowRight className="size-4" /></span>
-            <span className="mt-2 block font-serif text-lg font-bold group-hover:text-primary">{next.title}</span>
+            <span className="mt-2 block font-serif text-lg font-semibold group-hover:text-brand">{next.title}</span>
           </Link>
         </div>
       </nav>

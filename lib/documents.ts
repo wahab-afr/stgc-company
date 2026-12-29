@@ -18,6 +18,9 @@ export type Company = CompanyInfo & {
   signature: string
   terms: Record<DocType, string>
 }
+// STGC documents carry the STGC logo unless another one is uploaded. Other companies never do.
+export const brandLogo = "/brand/logo.png"
+export const logoOf = (company?: Pick<Company, "id" | "logo">) => company?.logo || (company?.id === "stgc" ? brandLogo : "")
 export type Item = { description: string; qty: string; unit: string; rate: string; boq?: string } // boq: purchase orders only
 export type Party = { name: string; attention: string; address: string; phone: string; email: string; trn: string }
 export type Doc = {

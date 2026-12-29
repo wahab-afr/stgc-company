@@ -114,7 +114,7 @@ export function DocumentForm({
     ))
 
   const line = (label: string, fils: number, strong = false) => (
-    <div className={`flex justify-between gap-4 ${strong ? "border-t border-border pt-3 text-lg font-bold text-primary" : "text-sm"}`}>
+    <div className={`flex justify-between gap-4 ${strong ? "border-t border-border pt-3 text-lg font-bold text-brand" : "text-sm"}`}>
       <dt>{label}</dt>
       <dd className="tabular-nums">{money(fils)}</dd>
     </div>
@@ -133,17 +133,17 @@ export function DocumentForm({
 
         <Card title={`${config.label} details`}>
           <label className="block space-y-1.5">
-            <span className="block text-sm font-medium">From (your company)<span className="text-primary"> *</span></span>
+            <span className="block text-sm font-medium">From (your company)<span className="text-brand"> *</span></span>
             <select name="companyId" value={companyId} onChange={(e) => setCompanyId(e.target.value)} className={inputClass}>
               {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
           {company && (
-            <p className="flex items-start gap-3 rounded-lg bg-background p-3 text-sm text-muted-foreground">
-              <Building2 className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p className="flex items-start gap-3 rounded-lg bg-soft p-3 text-sm text-muted-foreground">
+              <Building2 className="mt-0.5 size-4 shrink-0 text-brand" />
               <span>
                 {[company.address, company.phone, company.email].filter(Boolean).join(" · ")}
-                <span className="block">{company.trn ? `TRN ${company.trn}` : "No TRN added"} · <Link href={`/dashboard/companies/${company.id}`} target="_blank" className="text-primary underline">Edit company</Link></span>
+                <span className="block">{company.trn ? `TRN ${company.trn}` : "No TRN added"} · <Link href={`/dashboard/companies/${company.id}`} target="_blank" className="text-brand underline">Edit company</Link></span>
               </span>
             </p>
           )}
@@ -184,7 +184,7 @@ export function DocumentForm({
                   <Field name="discount" rule={{ ...rules.discount, label: "Discount (AED)" }} defaultValue={doc?.discount} />
                   {type === "invoice" && <Field name="advance" rule={{ ...rules.advance, label: "Advance paid (AED)" }} defaultValue={doc?.advance} />}
                 </div>
-                <dl className="h-fit space-y-3 rounded-lg bg-background p-5">
+                <dl className="h-fit space-y-3 rounded-lg bg-muted p-5">
                   {line("Subtotal", sum.subtotal)}
                   {sum.discount > 0 && line("Discount", -sum.discount)}
                   {sum.vat > 0 && line(`VAT ${live.vat}%`, sum.vat)}
@@ -221,7 +221,7 @@ export function DocumentForm({
               {company.signature && <img src={company.signature} alt="Signature" className="h-16 object-contain" />}
             </div>
           ) : (
-            <p className="text-sm text-red-400">
+            <p className="text-sm text-red-600">
               This company has no stamp or signature yet.{" "}
               <Link href={`/dashboard/companies/${companyId}`} target="_blank" className="underline">Upload them here</Link>, then reload this page.
             </p>

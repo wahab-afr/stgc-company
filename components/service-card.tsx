@@ -8,31 +8,32 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card outline-none transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-primary"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl bg-muted outline-none transition-all hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <div className="relative h-52 overflow-hidden">
+      <div className="h-48 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+          className="size-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
           style={{ backgroundImage: `url('${sized(service.image, 800)}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
-        <span className="absolute bottom-3 left-6 flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <ServiceIcon name={service.icon} className="size-6" />
+      </div>
+      <div className="flex items-center gap-4 bg-soft px-6 py-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <ServiceIcon name={service.icon} className="size-5" />
         </span>
+        <h3 className="font-serif text-lg font-semibold leading-snug">{service.title}</h3>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-serif text-xl font-bold group-hover:text-primary">{service.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
-        <ul className="mt-4 flex-1 space-y-2">
+        <p className="text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+        <ul className="mt-5 flex-1 space-y-2.5">
           {service.scope.map((item) => (
-            <li key={item.title} className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Check className="size-4 shrink-0 text-primary" />
+            <li key={item.title} className="flex items-start gap-2.5 text-sm">
+              <Check className="mt-0.5 size-4 shrink-0 text-brand" />
               {item.title}
             </li>
           ))}
         </ul>
-        <span className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-sm font-medium text-primary transition-all group-hover:gap-3">
-          View service details <ArrowRight className="size-4" />
+        <span className="mt-6 flex items-center gap-2 text-sm font-semibold text-brand">
+          View service details <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
     </Link>

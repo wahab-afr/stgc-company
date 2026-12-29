@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Oswald } from 'next/font/google'
+import { Inter, Poppins } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { ContentProvider } from '@/components/content-provider'
@@ -13,20 +13,23 @@ const inter = Inter({
   variable: '--font-inter'
 });
 
-const oswald = Oswald({ 
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: '--font-oswald'
+  weight: ['500', '600', '700'],
+  variable: '--font-heading'
 });
 
 export const metadata: Metadata = {
   title: 'STGC - Transport & General Contracting Company | Abu Dhabi, UAE',
   description: 'STGC delivers safe, efficient, and professional services in logistics, demolition, heavy transport, and industrial operations across the UAE.',
   keywords: ['transport', 'contracting', 'logistics', 'demolition', 'Abu Dhabi', 'UAE', 'construction', 'heavy transport', 'oil and gas'],
-  icons: { icon: '/icon.svg' },
+  metadataBase: new URL('https://www.stgcuae.com'),
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  openGraph: { images: ['/brand/share.jpg'], siteName: 'STGC', type: 'website' },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f172a',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 }
@@ -38,7 +41,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth bg-background">
-      <body className={`${inter.variable} ${oswald.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
         <ContentProvider content={await getContent()}>{children}</ContentProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

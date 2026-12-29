@@ -1,13 +1,14 @@
 "use client"
 
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer"
-import { amountInWords, lineFils, longDate, money, toFils, totals, type Doc } from "@/lib/documents"
+import { grey, ink, orange, pale } from "@/components/dashboard/pdf-theme"
+import { amountInWords, brandLogo, lineFils, longDate, money, toFils, totals, type Doc } from "@/lib/documents"
 
-const navy = "#0f2747", amber = "#f59e0b", grey = "#5b6777", line = "#9aa5b4", pale = "#f1f4f8", red = "#b42318"
+const line = "#a3a9ae", red = "#b42318"
 const border = `0.75 solid ${line}`
 const s = StyleSheet.create({
-  page: { paddingTop: 30, paddingBottom: 46, paddingHorizontal: 34, fontFamily: "Helvetica", fontSize: 8.5, color: "#1b2430" },
-  bar: { position: "absolute", top: 0, left: 0, right: 0, height: 9, backgroundColor: navy, borderBottomWidth: 3, borderBottomColor: amber },
+  page: { paddingTop: 30, paddingBottom: 46, paddingHorizontal: 34, fontFamily: "Helvetica", fontSize: 8.5, color: ink },
+  bar: { position: "absolute", left: 0, right: 0, height: 9, backgroundColor: orange },
   row: { flexDirection: "row" },
   text: { fontSize: 8.5, lineHeight: 1.35 }, // always together, and not on the page itself: page numbers disappear with it
   bold: { fontFamily: "Helvetica-Bold" },
@@ -15,9 +16,9 @@ const s = StyleSheet.create({
   red: { color: red, fontFamily: "Helvetica-Bold" },
   grid: { borderTop: border, borderLeft: border },
   cell: { borderRight: border, borderBottom: border, paddingTop: 4.5, paddingBottom: 2.5, paddingHorizontal: 6 },
-  label: { backgroundColor: pale, color: navy, fontFamily: "Helvetica-Bold" },
-  th: { backgroundColor: navy, color: "#fff", fontFamily: "Helvetica-Bold", paddingVertical: 6, textAlign: "center" },
-  logoBox: { width: 56, height: 56, backgroundColor: navy, borderBottomWidth: 4, borderBottomColor: amber, alignItems: "center", justifyContent: "center" },
+  label: { backgroundColor: pale, color: ink, fontFamily: "Helvetica-Bold" },
+  th: { backgroundColor: ink, color: "#fff", fontFamily: "Helvetica-Bold", paddingVertical: 6, textAlign: "center" },
+  logoBox: { width: 56, height: 56, backgroundColor: ink, borderBottomWidth: 4, borderBottomColor: orange, alignItems: "center", justifyContent: "center" },
   footer: { position: "absolute", bottom: 20, left: 34, right: 34, borderTop: border, paddingTop: 5, flexDirection: "row", justifyContent: "space-between", fontSize: 7.5, color: grey },
 })
 
@@ -28,22 +29,23 @@ function Header({ doc, logo }: { doc: Doc; logo: string }) {
   const { company } = doc
   return (
     <>
-      <View style={s.bar} fixed />
+      <View style={[s.bar, { top: 0 }]} fixed />
+      <View style={[s.bar, { bottom: 0 }]} fixed />
       <View fixed style={[s.row, { alignItems: "center", marginBottom: 12 }, s.text]}>
         {logo ? (
-          <Image src={logo} style={{ width: 74, height: 56, objectFit: "contain" }} />
+          <Image src={logo} style={logo === brandLogo ? { width: 163, height: 50 } : { width: 74, height: 56, objectFit: "contain" }} />
         ) : (
           <View style={s.logoBox}><Text style={[s.bold, { color: "#fff", fontSize: company.short.length > 4 ? 12 : 17, lineHeight: 1 }]}>{company.short}</Text></View>
         )}
         <View style={{ flex: 1, paddingHorizontal: 12 }}>
-          <Text style={[s.bold, { fontSize: 11.5, color: navy, lineHeight: 1.2, marginBottom: 2 }]}>{company.name}</Text>
+          <Text style={[s.bold, { fontSize: logo === brandLogo ? 8.5 : 11.5, color: ink, lineHeight: 1.2, marginBottom: 2 }]}>{company.name}</Text>
           <Text style={s.grey}>{company.address}</Text>
           <Text style={s.grey}>{[company.phone, company.email, company.website].filter(Boolean).join("  |  ")}</Text>
         </View>
-        <View style={{ width: 184, border: `1 solid ${navy}` }}>
-          <Text style={[s.bold, { backgroundColor: navy, color: "#fff", fontSize: 13, textAlign: "center", paddingVertical: 6, lineHeight: 1.1 }]}>PURCHASE ORDER</Text>
+        <View style={{ width: 184, border: `1 solid ${ink}` }}>
+          <Text style={[s.bold, { backgroundColor: ink, color: "#fff", fontSize: 13, textAlign: "center", paddingVertical: 6, lineHeight: 1.1 }]}>PURCHASE ORDER</Text>
           <View style={s.row}>
-            <Text style={[s.bold, { width: 54, padding: 5, backgroundColor: pale, color: navy }]}>LPO No.</Text>
+            <Text style={[s.bold, { width: 54, padding: 5, backgroundColor: pale, color: ink }]}>LPO No.</Text>
             <Text style={[s.red, { flex: 1, padding: 5, textAlign: "center" }]}>{doc.number}</Text>
           </View>
         </View>
@@ -94,7 +96,7 @@ function Signatures({ doc, images }: { doc: Doc; images: Images }) {
       <View style={[s.row, s.grid]}>
         <View style={[s.cell, { flex: 1, padding: 10 }]}>
           <Text style={s.grey}>For and on behalf of</Text>
-          <Text style={[s.bold, { color: navy }]}>{doc.company.name}</Text>
+          <Text style={[s.bold, { color: ink }]}>{doc.company.name}</Text>
           <View style={[s.row, { height: 92, alignItems: "center", marginTop: 4 }]}>
             {doc.stamped && images.stamp ? <Image src={images.stamp} style={{ width: 98, height: 90, objectFit: "contain" }} /> : null}
             {doc.stamped && images.signature ? <Image src={images.signature} style={{ width: 116, height: 60, objectFit: "contain", marginLeft: images.stamp ? -8 : 0 }} /> : null}
@@ -106,7 +108,7 @@ function Signatures({ doc, images }: { doc: Doc; images: Images }) {
         </View>
         <View style={[s.cell, { flex: 1, padding: 10 }]}>
           <Text style={s.grey}>Accepted by (Supplier)</Text>
-          <Text style={[s.bold, { color: navy }]}>{doc.party.name}</Text>
+          <Text style={[s.bold, { color: ink }]}>{doc.party.name}</Text>
           {blank("Name")}
           {blank("Position")}
           {blank("Date")}
@@ -130,7 +132,7 @@ function Terms({ text }: { text: string }) {
         const [, number, rest] = l.match(/^(\d+[.)])\s*(.+)$/) ?? [undefined, "", l]
         return (
           <View key={i} wrap={false} style={[s.row, { paddingHorizontal: 8, marginBottom: 3.5 }]}>
-            {number ? <Text style={[s.bold, { width: 20, color: navy }]}>{number}</Text> : null}
+            {number ? <Text style={[s.bold, { width: 20, color: ink }]}>{number}</Text> : null}
             <Text style={{ flex: 1 }}>{rest}</Text>
           </View>
         )
@@ -227,7 +229,7 @@ export function PurchaseOrderPdf({ doc, images }: { doc: Doc; images: Images }) 
               ))}
             </View>
           </View>
-          <View style={[s.row, { backgroundColor: navy, color: "#fff", fontFamily: "Helvetica-Bold", fontSize: 10 }]}>
+          <View style={[s.row, { backgroundColor: orange, color: ink, fontFamily: "Helvetica-Bold", fontSize: 10 }]}>
             <Text style={[s.cell, { flex: 1, textAlign: "right", paddingRight: 10, paddingVertical: 5 }]}>Total Amount AED</Text>
             <Text style={[s.cell, { width: 80, textAlign: "right", paddingVertical: 5 }]}>{money(sum.total)}</Text>
           </View>

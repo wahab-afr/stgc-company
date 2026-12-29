@@ -15,9 +15,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <SidebarProvider defaultOpen={open}>
       <DashboardSidebar clerk={clerkReady} site={site} counts={{ projects: projects.length, services: services.length }} />
-      <SidebarInset className="min-w-0">
+      <SidebarInset className="min-w-0 bg-muted">
         <DashboardTopbar clerk={clerkReady} />
-        <div className="mx-auto w-full max-w-5xl p-5 md:p-10">{children}</div>
+        <div className="mx-auto w-full max-w-6xl p-5 md:p-8">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )

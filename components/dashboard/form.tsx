@@ -102,9 +102,9 @@ export function ActionForm({
         }}
       >
         {children}
-        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border bg-background py-4 [@media(max-height:500px)]:static">
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border bg-[var(--form-bar,var(--muted))] py-4 [@media(max-height:500px)]:static">
           <Button type="submit" size="lg" disabled={pending}>{pending ? "Please wait..." : submit}</Button>
-          <p role="status" className={`flex flex-1 items-center gap-2 text-sm ${notice?.bad ? "text-red-400" : "text-green-400"}`}>
+          <p role="status" className={`flex flex-1 items-center gap-2 text-sm ${notice?.bad ? "text-red-600" : "text-green-700"}`}>
             {notice && (notice.bad ? <AlertCircle className="size-4 shrink-0" /> : <CheckCircle2 className="size-4 shrink-0" />)}
             {notice?.text}
           </p>
@@ -118,7 +118,7 @@ export function ActionForm({
 function Message({ id, text }: { id: string; text?: string }) {
   if (!text) return null
   return (
-    <span id={id} role="alert" className="flex items-start gap-1.5 text-xs text-red-400">
+    <span id={id} role="alert" className="flex items-start gap-1.5 text-xs text-red-600">
       <AlertCircle className="mt-px size-3.5 shrink-0" />
       {text}
     </span>
@@ -176,7 +176,7 @@ export function Field({
     "aria-invalid": Boolean(error),
     "aria-describedby": error ? messageId : undefined,
     "aria-required": rule.required,
-    className: `${inputClass} ${isNumeric(rule.kind) ? "tabular-nums" : ""} ${rule.kind === "date" ? "[color-scheme:dark]" : ""}`,
+    className: `${inputClass} ${isNumeric(rule.kind) ? "tabular-nums" : ""}`,
     onInput: (e: React.FormEvent<Control>) => {
       const control = e.currentTarget
       const result = clean(control.value, rule.kind)
@@ -200,7 +200,7 @@ export function Field({
     <label className={`block space-y-1.5 ${className}`}>
       <span className={`block text-sm font-medium ${labelClass}`}>
         {rule.label}
-        {rule.required && <span className="text-primary" aria-hidden> *</span>}
+        {rule.required && <span className="text-brand" aria-hidden> *</span>}
       </span>
       {choices ? (
         <select {...props}>
@@ -225,7 +225,7 @@ export function Field({
 
 export function Card({ title, text, children }: { title: string; text?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-border bg-card/60">
+    <section className="rounded-xl border border-border bg-card">
       <header className="border-b border-border px-5 py-4">
         <h2 className="font-serif text-lg font-bold">{title}</h2>
         {text && <p className="text-sm text-muted-foreground">{text}</p>}
@@ -279,9 +279,9 @@ export function ImageField({ name, rule, defaultValue = "" }: { name: string; ru
     <div className="space-y-2" data-uploading={uploading}>
       <span className="block text-sm font-medium">
         {rule.label}
-        {rule.required && <span className="text-primary" aria-hidden> *</span>}
+        {rule.required && <span className="text-brand" aria-hidden> *</span>}
       </span>
-      {url && <img src={url} alt="" className="h-40 max-w-full rounded-lg border border-border object-cover" />}
+      {url && <img src={url} alt="" className="h-40 max-w-full rounded-lg border border-border object-contain" />}
       <input type="hidden" name={name} value={url} data-rule={JSON.stringify(rule)} data-key={name} />
       <input
         type="file"
@@ -290,7 +290,7 @@ export function ImageField({ name, rule, defaultValue = "" }: { name: string; ru
         onChange={(e) => choose(e.currentTarget)}
         className={fileClass}
       />
-      {uploading && <p className="text-sm text-primary">Uploading...</p>}
+      {uploading && <p className="text-sm text-brand">Uploading...</p>}
       <Message id={`${name}-message`} text={errors[name]} />
     </div>
   )
@@ -324,7 +324,7 @@ export function Rows({
 }) {
   const { rows, add, remove } = useRows(name, initial)
   return (
-    <fieldset className="min-w-0 space-y-3 rounded-xl border border-border p-4">
+    <fieldset className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4">
       <legend className="px-2 text-sm font-medium">{label}</legend>
       {rows.map((row, i) => (
         <div key={row.id} data-row className="flex items-start gap-2 border-b border-border/60 pb-4">
@@ -359,7 +359,7 @@ export function DeleteButton({ kind, slug, title }: { kind: "projects" | "servic
         setPending(false)
       }}
     >
-      <Trash2 className="text-red-400" />
+      <Trash2 className="text-red-600" />
     </Button>
   )
 }

@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card"
+import { SectionHeading } from "@/components/section-heading"
 import { telHref, waHref } from "@/lib/types"
 
 export function Contact() {
@@ -44,19 +45,9 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="overflow-x-clip py-24 bg-card/50">
+    <section id="contact" className="scroll-mt-16 overflow-x-clip bg-muted py-24">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <span className="text-primary font-medium text-sm tracking-wider uppercase">{page.contactEyebrow}</span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">{page.contactTitle}</h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">{page.contactText}</p>
-        </motion.div>
+        <SectionHeading eyebrow={page.contactEyebrow} title={page.contactTitle} text={page.contactText} />
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
@@ -66,7 +57,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="bg-background border-border/50">
+            <Card className="h-full rounded-3xl border-0 bg-card shadow-none">
               <CardContent className="p-6 md:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
@@ -82,7 +73,7 @@ export function Contact() {
                         name="name"
                         placeholder="Your name"
                         required
-                        className="bg-card border-border"
+                        className="h-11 border-input bg-background"
                       />
                     </div>
                     <div className="space-y-2">
@@ -98,7 +89,7 @@ export function Contact() {
                         type="email"
                         placeholder="your@email.com"
                         required
-                        className="bg-card border-border"
+                        className="h-11 border-input bg-background"
                       />
                     </div>
                   </div>
@@ -116,7 +107,7 @@ export function Contact() {
                         name="phone"
                         type="tel"
                         placeholder="+971 XX XXX XXXX"
-                        className="bg-card border-border"
+                        className="h-11 border-input bg-background"
                       />
                     </div>
                     <div className="space-y-2">
@@ -127,7 +118,7 @@ export function Contact() {
                         Service Type
                       </label>
                       <Select value={service} onValueChange={setService}>
-                        <SelectTrigger id="service" className="w-full bg-card border-border">
+                        <SelectTrigger id="service" className="h-11! w-full border-input bg-background">
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                         <SelectContent>
@@ -154,17 +145,17 @@ export function Contact() {
                       placeholder="Tell us about your project..."
                       rows={5}
                       required
-                      className="bg-card border-border resize-none"
+                      className="min-h-64 resize-none border-input bg-background"
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full">
+                  <Button type="submit" size="lg" className="h-12 w-full rounded-full text-base font-semibold">
                     Send via WhatsApp
                     <Send className="w-5 h-5 ml-2" />
                   </Button>
                   <p className="text-center text-xs text-muted-foreground">
                     Opens WhatsApp with your details filled in. Prefer email? Write to{" "}
-                    <a href={`mailto:${settings.email}`} className="text-primary underline">{settings.email}</a>
+                    <a href={`mailto:${settings.email}`} className="text-brand underline">{settings.email}</a>
                   </p>
                 </form>
               </CardContent>
@@ -191,15 +182,15 @@ export function Contact() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="group block"
                 >
-                  <Card className="h-full bg-background border-border/50 hover:border-primary/30 transition-colors">
+                  <Card className="h-full rounded-3xl border-0 bg-card shadow-none transition-shadow group-hover:shadow-lg">
                     <CardContent className="p-6">
-                      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                        <info.icon className="w-5 h-5 text-primary" />
+                      <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-soft">
+                        <info.icon className="w-5 h-5 text-brand" />
                       </div>
                       <p className="text-sm text-muted-foreground mb-1">
                         {info.label}
                       </p>
-                      <p className="font-medium text-foreground group-hover:text-primary transition-colors">
+                      <p className="break-words font-semibold transition-colors group-hover:text-brand">
                         {info.value}
                       </p>
                     </CardContent>
@@ -209,7 +200,7 @@ export function Contact() {
             </div>
 
             {/* Map Placeholder */}
-            <Card className="bg-background border-border/50 overflow-hidden">
+            <Card className="overflow-hidden rounded-3xl border-0 bg-card py-0 shadow-none">
               <CardContent className="p-0">
                 <div className="relative aspect-video bg-card">
                   <iframe
@@ -223,7 +214,6 @@ export function Contact() {
                     className="absolute inset-0"
                     title="STGC Location Map"
                   />
-                  <div className="absolute inset-0 bg-primary/10 pointer-events-none" />
                 </div>
               </CardContent>
             </Card>

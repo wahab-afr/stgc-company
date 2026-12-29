@@ -1,8 +1,9 @@
 "use client"
+/* eslint-disable @next/next/no-img-element */
 
 import { useContent } from "@/components/content-provider"
-import { motion } from "framer-motion"
 import { ArrowRight, Phone } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { telHref } from "@/lib/types"
 import Link from "next/link"
@@ -10,49 +11,30 @@ import Link from "next/link"
 export function CTASection() {
   const { settings, page } = useContent()
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-12 lg:p-16">
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6">{page.ctaEyebrow}</span>
-            
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">{page.ctaTitle}{" "}
-              <span className="text-primary">{page.ctaHighlight}</span></h2>
-            
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 leading-relaxed">{page.ctaText}</p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="text-base" asChild>
-                <Link href="/#contact">
-                  Get a Free Quote
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
+    <section className="bg-background pb-24">
+      <div className="container mx-auto px-4">
+        <Reveal className="dark relative rounded-3xl bg-background text-foreground">
+          <div className="absolute inset-0 overflow-hidden rounded-3xl">
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/brand/site.webp')" }} />
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
+          </div>
+          <div className="relative max-w-3xl px-7 py-14 md:px-14 md:py-20">
+            <span className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">{page.ctaEyebrow}</span>
+            <h2 className="mt-6 text-balance font-serif text-3xl font-semibold leading-[1.15] md:text-5xl">
+              {page.ctaTitle} <span className="text-brand">{page.ctaHighlight}</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/85">{page.ctaText}</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Button size="lg" className="h-12 rounded-full px-7 text-base font-semibold" asChild>
+                <Link href="/#contact">Get a Free Quote <ArrowRight className="size-5" /></Link>
               </Button>
-              <Button size="lg" variant="outline" className="text-base" asChild>
-                <a href={telHref(settings.phone)}>
-                  <Phone className="w-5 h-5 mr-2" />
-                  Call Us Now
-                </a>
+              <Button size="lg" variant="outline" className="h-12 rounded-full border-white/30 bg-transparent px-7 text-base font-semibold" asChild>
+                <a href={telHref(settings.phone)}><Phone className="size-5" /> Call Us Now</a>
               </Button>
             </div>
           </div>
-        </motion.div>
+          <img src="/brand/helmet.webp" alt="" loading="lazy" className="absolute -bottom-10 right-8 hidden w-72 drop-shadow-2xl lg:block" />
+        </Reveal>
       </div>
     </section>
   )

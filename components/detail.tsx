@@ -22,22 +22,24 @@ export function DetailHero({
   eyebrow: string
 }) {
   return (
-    <header className="relative flex min-h-[65vh] items-end overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${sized(image, 1920)}')` }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
-      <div className="container relative mx-auto px-4 pb-14 pt-32">
-        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Link href="/" className="py-2 hover:text-primary">Home</Link>
-          <ChevronRight className="size-4" />
-          <Link href={anchor} className="py-2 hover:text-primary">{section}</Link>
-          <ChevronRight className="size-4" />
-          <span aria-current="page" className="text-foreground">{title}</span>
-        </nav>
-        <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-foreground">
-          {eyebrow}
-        </span>
-        <h1 className="mt-5 max-w-4xl text-balance font-serif text-4xl font-bold md:text-6xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{text}</p>
+    <header className="relative overflow-hidden bg-background pt-20">
+      <div className="container mx-auto grid items-center gap-10 px-4 pb-16 pt-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <Link href="/" className="py-2 hover:text-brand">Home</Link>
+            <ChevronRight className="size-4" />
+            <Link href={anchor} className="py-2 hover:text-brand">{section}</Link>
+            <ChevronRight className="size-4" />
+            <span aria-current="page" className="text-foreground">{title}</span>
+          </nav>
+          <span className="inline-block rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">{eyebrow}</span>
+          <h1 className="mt-6 text-balance font-serif text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl xl:text-6xl">{title}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{text}</p>
+        </div>
+        <div className="relative">
+          <div className="absolute -inset-x-10 -bottom-24 -top-32 -skew-x-[28deg] rounded-[5rem] bg-soft" />
+          <div className="relative aspect-[4/3] rounded-3xl bg-cover bg-center" style={{ backgroundImage: `url('${sized(image, 1200)}')` }} />
+        </div>
       </div>
     </header>
   )
@@ -47,8 +49,8 @@ export function QuoteSidebar({ subject }: { subject: string }) {
   const { settings } = useContent()
   const message = `Hello STGC, I would like a quote regarding: ${subject}`
   return (
-    <aside className="h-fit rounded-xl border border-primary/30 bg-card p-7 lg:sticky lg:top-28">
-      <h2 className="font-serif text-2xl font-bold">Request a quote</h2>
+    <aside className="h-fit dark rounded-3xl bg-background p-7 text-foreground lg:sticky lg:top-28">
+      <h2 className="font-serif text-2xl font-semibold">Request a quote</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Tell us your location, timeline and scope. We will arrange a consultation and site visit.
       </p>
@@ -58,7 +60,7 @@ export function QuoteSidebar({ subject }: { subject: string }) {
             <MessageCircle /> WhatsApp us
           </a>
         </Button>
-        <Button asChild size="lg" variant="outline" className="w-full">
+        <Button asChild size="lg" variant="outline" className="w-full bg-transparent">
           <a href={telHref(settings.phone)}><Phone /> {settings.phone}</a>
         </Button>
         <Button asChild variant="link" className="w-full">

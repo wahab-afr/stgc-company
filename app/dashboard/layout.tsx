@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "STGC Dashboard", robots: { index: fa
 // same colours as the dashboard
 const appearance = {
   variables: {
-    colorPrimary: "#f59e0b", colorPrimaryForeground: "#0f172a", colorBackground: "#1e293b", colorForeground: "#f8fafc",
-    colorMutedForeground: "#94a3b8", colorNeutral: "#ffffff", colorInput: "#0f172a", colorInputForeground: "#f8fafc", colorDanger: "#f87171",
+    colorPrimary: "#faa51a", colorPrimaryForeground: "#14191d", colorBackground: "#ffffff", colorForeground: "#14191d",
+    colorMutedForeground: "#545a5f", colorNeutral: "#14191d", colorInput: "#ffffff", colorInputForeground: "#14191d", colorDanger: "#c0281c",
   },
 }
 

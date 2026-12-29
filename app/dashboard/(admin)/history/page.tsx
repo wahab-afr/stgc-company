@@ -40,7 +40,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             key={t.label}
             href={link({ type: t.key })}
             aria-current={t.key === type ? "true" : undefined}
-            className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground aria-[current]:border-primary aria-[current]:bg-primary/10 aria-[current]:text-primary"
+            className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground aria-[current]:border-primary aria-[current]:bg-primary/10 aria-[current]:text-brand"
           >
             {t.label} <span className="ml-1 tabular-nums opacity-70">{t.count}</span>
           </Link>

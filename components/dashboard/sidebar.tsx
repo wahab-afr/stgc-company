@@ -7,6 +7,7 @@ import {
   Briefcase, Building2, ChevronDown, ExternalLink, FileText, FolderKanban,
   Globe, History, LayoutDashboard, LogOut, MessageSquareQuote, Phone, Plus, Type, type LucideIcon,
 } from "lucide-react"
+import { Logo } from "@/components/logo"
 import { logout } from "@/app/dashboard/actions"
 import { docIcons } from "@/components/dashboard/doc-icons"
 import { docConfig, docTypes } from "@/lib/documents"
@@ -55,7 +56,7 @@ const isActive = (path: string, href: string) =>
 
 const itemClass =
   "relative h-9 gap-3 px-3 text-sidebar-foreground/75 [&>svg]:text-sidebar-foreground/50 hover:[&>svg]:text-sidebar-foreground " +
-  "data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:[&>svg]:text-primary " +
+  "data-[active=true]:bg-primary/15 data-[active=true]:text-sidebar-primary data-[active=true]:[&>svg]:text-sidebar-primary " +
   "data-[active=true]:before:absolute data-[active=true]:before:inset-y-2 data-[active=true]:before:left-0 data-[active=true]:before:w-[3px] data-[active=true]:before:rounded-r-full data-[active=true]:before:bg-primary"
 
 const signOutClass = `${itemClass} hover:bg-red-500/10 hover:text-red-400 hover:[&>svg]:text-red-400`
@@ -67,14 +68,11 @@ export function DashboardSidebar({ clerk, site, counts }: { clerk: boolean; site
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3 group-data-[collapsible=icon]:px-2">
+      <SidebarHeader className="h-20 justify-center border-b border-sidebar-border px-3 group-data-[collapsible=icon]:px-2">
         <Link href="/dashboard" onClick={close} className="flex items-center gap-3 rounded-md outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring">
+          <Logo light className="h-12 group-data-[collapsible=icon]:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="" className="size-10 shrink-0 rounded-lg ring-1 ring-white/10 group-data-[collapsible=icon]:size-8" />
-          <span className="min-w-0 group-data-[collapsible=icon]:sr-only">
-            <span className="block truncate font-serif text-lg font-bold leading-tight tracking-wide">STGC</span>
-            <span className="block truncate text-xs text-muted-foreground">Admin Dashboard</span>
-          </span>
+          <img src="/brand/mark-light.svg" alt="STGC" className="hidden size-8 shrink-0 group-data-[collapsible=icon]:block" />
         </Link>
       </SidebarHeader>
 
@@ -112,7 +110,7 @@ export function DashboardSidebar({ clerk, site, counts }: { clerk: boolean; site
         <nav aria-label="Dashboard">
           {groups.map((group) => (
             <SidebarGroup key={group.label} className="py-1">
-              <SidebarGroupLabel className="px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <SidebarGroupLabel className="px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/60">
                 {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -128,7 +126,7 @@ export function DashboardSidebar({ clerk, site, counts }: { clerk: boolean; site
                           </Link>
                         </SidebarMenuButton>
                         {item.count && (
-                          <SidebarMenuBadge className="top-2! right-2 rounded-full bg-sidebar-accent px-2 text-muted-foreground">
+                          <SidebarMenuBadge className="top-2! right-2 rounded-full bg-sidebar-accent px-2 text-sidebar-foreground/80">
                             {counts[item.count]}
                           </SidebarMenuBadge>
                         )}
@@ -177,7 +175,7 @@ export function DashboardTopbar({ clerk }: { clerk: boolean }) {
   const item = group?.items.find((i) => isActive(path, i.href))
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/90 px-4 backdrop-blur md:px-6 [@media(max-height:500px)]:static">
-      <SidebarTrigger className="size-9 text-muted-foreground hover:bg-card hover:text-foreground" />
+      <SidebarTrigger className="size-9 text-muted-foreground hover:bg-soft hover:text-foreground" />
       <span className="h-5 w-px bg-border" />
       <p className="flex min-w-0 items-center gap-2 text-sm">
         <span className="text-muted-foreground">{group?.label ?? "Dashboard"}</span>

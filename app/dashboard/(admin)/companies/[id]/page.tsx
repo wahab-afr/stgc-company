@@ -26,7 +26,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
         </div>
         <Field name="bank" rule={companyRules.bank} defaultValue={c?.bank} area hint="Printed on invoices" />
         <div className="grid gap-6 sm:grid-cols-3">
-          <PictureField label="Logo" name="logo" defaultValue={c?.logo} hint="PNG with a clear background looks best" />
+          <PictureField label="Logo" name="logo" defaultValue={c?.logo} hint={c?.id === "stgc" ? "The STGC logo is used automatically. Upload only to replace it." : "PNG with a clear background looks best"} />
           <PictureField label="Stamp" name="stamp" defaultValue={c?.stamp} hint="Only added when you tick it on a document" />
           <PictureField label="Signature" name="signature" defaultValue={c?.signature} hint="Only added when you tick it on a document" />
         </div>

@@ -12,7 +12,7 @@ export default async function PageTextPage() {
       <h1 className="mb-2 font-serif text-3xl font-bold">Landing Page Text</h1>
       <p className="mb-6 text-sm text-muted-foreground">
         The top section, phone and email are under{" "}
-        <Link href="/dashboard/settings" className="text-primary underline">Contact & Homepage</Link>.
+        <Link href="/dashboard/settings" className="text-brand underline">Contact & Homepage</Link>.
       </p>
       <ActionForm action={savePage} submit="Save changes">
         {pageFields.map((s) => (
