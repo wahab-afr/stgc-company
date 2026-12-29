@@ -5,7 +5,7 @@ export function Logo({ light, className = "h-12" }: { light?: boolean; className
   return (
     <img
       src={light ? "/brand/logo-light.svg" : "/brand/logo.svg"}
-      alt="STGC - Syed Wahab Shah Transport & General Contracting LLC"
+      alt="STGC - Syed Transport & General Contracting LLC"
       width={285}
       height={88}
       className={`w-auto max-w-none ${className}`}

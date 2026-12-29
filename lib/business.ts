@@ -24,7 +24,7 @@ Payment terms:
 
 const starting: Company[] = [
   {
-    id: "stgc", name: "Syed Wahab Shah Transport & General Contracting L.L.C", short: "STGC",
+    id: "stgc", name: "Syed Transport & General Contracting L.L.C", short: "STGC",
     address: "Musaffah M-39, Abu Dhabi, U.A.E.", phone: "+971 50 639 0295", email: "info@stgcuae.com", website: "www.stgcuae.com", trn: "", bank: "",
     logo: "", stamp: "", signature: "", terms: { invoice: "", po: "", estimate: estimateTerms, receipt: "" },
   },

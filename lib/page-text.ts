@@ -10,7 +10,7 @@ export const pageFields = [
   { section: "Why STGC section", fields: [
     ["whyEyebrow", "Small heading", "Company overview"],
     ["whyTitle", "Heading", "Transport and contracting across the UAE"],
-    ["whyText1", "First paragraph", "Syed Wahab Shah Transport & General Contracting LLC moves people, equipment and materials, clears sites and renovates homes and commercial spaces across the UAE."],
+    ["whyText1", "First paragraph", "Syed Transport & General Contracting LLC moves people, equipment and materials, clears sites and renovates homes and commercial spaces across the UAE."],
     ["leadershipTitle", "Black box heading", "Project leadership"],
     ["whyText2", "Black box text", "The founder supervises site work, plans schedules and coordinates transport. His experience includes projects for ALDAR, Siemens, Emaar and government entities."],
   ] },
@@ -57,7 +57,7 @@ export const pageFields = [
     ["contactEyebrow", "Contact small heading", "Contact Us"],
     ["contactTitle", "Contact heading", "Get in Touch"],
     ["contactText", "Contact text", "Ready to discuss your project? Fill out the form below or reach out directly. We respond to all inquiries within 24 hours."],
-    ["footerText", "Footer text", "Syed Wahab Shah Transport & General Contracting LLC. We move, we build, we clear. From foundation to finish."],
+    ["footerText", "Footer text", "Syed Transport & General Contracting LLC. We move, we build, we clear. From foundation to finish."],
   ] },
 ] as const
 
@@ -70,7 +70,7 @@ export const defaultPage: PageText = {
   ...(Object.fromEntries(pageFields.flatMap((s) => s.fields.map(([key, , value]) => [key, value]))) as Record<TextKey, string>),
   whyImage: "/brand/engineer.webp",
   facts: [
-    { label: "Founder & Managing Director", value: "Syed Wahab Shah" },
+    { label: "Founder & Managing Director", value: "Syed" },
     { label: "UAE experience since", value: "2020" },
     { label: "Abu Dhabi office", value: "M39" },
     { label: "Dubai office", value: "Warsan" },
