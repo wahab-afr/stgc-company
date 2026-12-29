@@ -17,7 +17,7 @@ export default async function EditProject({ params }: { params: Promise<{ slug: 
         <input type="hidden" name="slug" value={project?.slug ?? ""} />
         <Field name="title" rule={projectRules.title} defaultValue={project?.title} />
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field name="category" rule={projectRules.category} defaultValue={project?.category} hint="e.g. Demolition" />
+          <Field name="category" rule={projectRules.category} defaultValue={project?.category} hint="Projects with the same category are shown together" />
           <Field name="year" rule={projectRules.year} defaultValue={project?.year} />
           <Field name="location" rule={projectRules.location} defaultValue={project?.location} />
         </div>

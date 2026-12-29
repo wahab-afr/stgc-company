@@ -14,21 +14,25 @@ export function Services() {
   return (
     <section id="services" className="scroll-mt-16 bg-background py-24">
       <div className="container mx-auto px-4">
-        <SectionHeading eyebrow={page.servicesEyebrow} title={page.servicesTitle} text={page.servicesText} />
+        <SectionHeading left eyebrow={page.servicesEyebrow} title={page.servicesTitle} text={page.servicesText} />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <Reveal key={service.slug} delay={(i % 3) * 0.08}><ServiceCard service={service} /></Reveal>
           ))}
-          <div className="flex flex-col justify-center rounded-3xl bg-primary p-8 text-primary-foreground">
-            <PhoneCall className="size-10" />
-            <h3 className="mt-6 font-serif text-2xl font-semibold">{page.helpTitle}</h3>
-            <p className="mt-3 leading-relaxed">{page.helpText}</p>
-            <Button asChild size="lg" className="mt-7 h-12 rounded-full bg-foreground text-base text-background hover:bg-foreground/85">
+        </div>
+        <div className="mt-6 flex flex-col gap-6 rounded-3xl bg-primary p-8 text-primary-foreground lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-5">
+            <PhoneCall className="mt-1 size-9 shrink-0" />
+            <div>
+              <h3 className="text-2xl font-semibold">{page.helpTitle}</h3>
+              <p className="mt-2 leading-relaxed">{page.helpText}</p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href={telHref(settings.phone)} className="px-3 py-2 text-center font-semibold underline underline-offset-4">{settings.phone}</a>
+            <Button asChild size="lg" className="h-12 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/85">
               <Link href="/#contact">Talk to us</Link>
             </Button>
-            <a href={telHref(settings.phone)} className="mt-2 py-2 text-center font-semibold underline underline-offset-4">
-              {settings.phone}
-            </a>
           </div>
         </div>
       </div>

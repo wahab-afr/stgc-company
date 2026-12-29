@@ -6,7 +6,7 @@ import { minPassword, password, requireAdmin, signIn, signOut } from "@/lib/auth
 import { clerkMode } from "@/lib/clerk-config"
 import { getFreshContent, saveContent, saveImage } from "@/lib/content"
 import {
-  cardRules, factRules, faqRules, lineRules, pageRules, pairRules, projectRules, serviceRules, settingsRules, testimonialRules,
+  cardRules, factRules, modelRules, faqRules, lineRules, pageRules, pairRules, projectRules, serviceRules, settingsRules, testimonialRules,
 } from "@/lib/rules"
 import type { Content, IconName } from "@/lib/types"
 import { FieldErrors, FormReader, type Errors } from "@/lib/validate"
@@ -150,8 +150,9 @@ export async function savePage(_: State, data: FormData): Promise<State> {
     const form = new FormReader(data)
     content.page = {
       ...form.fields(pageRules),
+      facts: form.rows("facts", factRules),
       features: form.rows("features", cardRules),
-      models: form.rows("models", cardRules),
+      models: form.rows("models", modelRules),
       steps: form.rows("steps", cardRules),
     }
     form.done()

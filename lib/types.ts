@@ -55,6 +55,7 @@ export type Settings = {
 }
 
 export type Content = {
+  version?: number // 2: saved after the company profile texts were added
   page: PageText
   settings: Settings
   services: Service[]

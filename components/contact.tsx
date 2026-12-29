@@ -47,7 +47,7 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-16 overflow-x-clip bg-muted py-24">
       <div className="container mx-auto px-4">
-        <SectionHeading eyebrow={page.contactEyebrow} title={page.contactTitle} text={page.contactText} />
+        <SectionHeading left eyebrow={page.contactEyebrow} title={page.contactTitle} text={page.contactText} />
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}

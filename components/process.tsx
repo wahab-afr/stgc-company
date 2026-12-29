@@ -13,7 +13,7 @@ export function Process() {
   return (
     <section id="process" className="dark scroll-mt-16 bg-background py-24 text-foreground">
       <div className="container mx-auto px-4">
-        <SectionHeading eyebrow={page.processEyebrow} title={page.processTitle} text={page.processText} />
+        <SectionHeading left eyebrow={page.processEyebrow} title={page.processTitle} text={page.processText} />
         <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.number}>

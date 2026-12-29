@@ -1,9 +1,8 @@
-import { Building2, Hammer, Home, Paintbrush, Truck, Wrench } from "lucide-react"
+/* eslint-disable @next/next/no-img-element */
+import { iconNames } from "@/lib/types"
 import type { IconName } from "@/lib/types"
 
-const icons = { building: Building2, hammer: Hammer, paint: Paintbrush, truck: Truck, home: Home, wrench: Wrench }
-
+/** Icons from the company profile. They have black lines, so keep them on a light background. */
 export function ServiceIcon({ name, className }: { name: IconName; className?: string }) {
-  const Icon = icons[name] ?? Wrench
-  return <Icon className={className} />
+  return <img src={`/brand/icons/${iconNames.includes(name) ? name : "wrench"}.svg`} alt="" className={className} />
 }

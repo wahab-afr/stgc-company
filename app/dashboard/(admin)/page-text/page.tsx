@@ -2,7 +2,7 @@ import Link from "next/link"
 import { savePage } from "@/app/dashboard/actions"
 import { ActionForm, Field, ImageField, Rows } from "@/components/dashboard/form"
 import { getContent } from "@/lib/content"
-import { cardRules, pageRules } from "@/lib/rules"
+import { cardRules, factRules, modelRules, pageRules } from "@/lib/rules"
 import { pageFields } from "@/lib/page-text"
 
 export default async function PageTextPage() {
@@ -24,8 +24,9 @@ export default async function PageTextPage() {
           </section>
         ))}
         <ImageField name="whyImage" rule={pageRules.whyImage} defaultValue={page.whyImage} />
-        <Rows label="Why STGC points" name="features" initial={page.features} rules={cardRules} area={["description"]} />
-        <Rows label="Business model cards" name="models" initial={page.models} rules={cardRules} area={["description"]} />
+        <Rows label="Company facts" name="facts" initial={page.facts} rules={factRules} />
+        <Rows label="On site list" name="features" initial={page.features} rules={cardRules} area={["description"]} />
+        <Rows label="Contract options" name="models" initial={page.models.map((m) => ({ ...m, headline: m.headline ?? "" }))} rules={modelRules} area={["description"]} />
         <Rows label="Process steps" name="steps" initial={page.steps} rules={cardRules} area={["description"]} />
       </ActionForm>
     </>

@@ -11,7 +11,7 @@ export function Testimonials() {
   return (
     <section className="bg-muted py-24">
       <div className="container mx-auto px-4">
-        <SectionHeading eyebrow={page.testimonialsEyebrow} title={page.testimonialsTitle} text={page.testimonialsText} />
+        <SectionHeading left eyebrow={page.testimonialsEyebrow} title={page.testimonialsTitle} text={page.testimonialsText} />
         <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((testimonial, index) => (
             <Reveal key={index} delay={(index % 3) * 0.08}>

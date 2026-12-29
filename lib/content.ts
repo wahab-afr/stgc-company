@@ -1,8 +1,10 @@
 import { promises as fs } from "node:fs"
 import path from "node:path"
+import { isDeepStrictEqual } from "node:util"
 import { unstable_cache, updateTag } from "next/cache"
 import { cache } from "react"
 import defaults from "./default-content.json"
+import old from "./old-content.json"
 import { defaultPage } from "./page-text"
 import { dataDir, readRecord, supabase, supabaseUrl, useOnline, useSupabase, writeRecord } from "./store"
 import type { Content } from "./types"
@@ -16,34 +18,41 @@ const read = () => readRecord<Content>(1)
 // Visitors get a remembered copy, so pages do not wait for the online database. Saving refreshes it at once.
 const remembered = useOnline ? unstable_cache(read, ["website-content"], { tags: ["website-content"], revalidate: 600 }) : read
 
-// Content saved before the rebrand still names the old stock photos: show the company profile photos instead.
-// Photos uploaded in the dashboard are never changed.
-const stock = (id: string, width = "1600&auto=format&fit=crop") => `https://images.unsplash.com/${id}?q=80&w=${width}`
-const profilePhotos: Record<string, string> = {
-  [stock("photo-1504307651254-35680f356dfd")]: "/brand/site.webp",
-  [stock("photo-1517089596392-fb9a9033e05b")]: "/brand/fit-out.webp",
-  [stock("photo-1497366216548-37526070297c")]: "/brand/interior.webp",
-  [stock("photo-1586528116311-ad8dd3c8310d")]: "/brand/truck.webp",
-  [stock("photo-1600518464441-9154a4dea21b")]: "/brand/sign.webp",
+const version = 2
+
+/**
+ * Content saved before the company profile was added still holds the old texts and stock photos.
+ * Everything that was never edited in the dashboard gets the profile version; edited texts stay as they are.
+ */
+function upgrade(saved: Content): Content {
+  const now = defaults as unknown as Content
+  const before = old as unknown as Content
+  const pick = <T extends object>(mine: T, was: T, next: T): T => ({
+    ...mine,
+    ...Object.fromEntries(Object.entries(next).filter(([k]) => !(k in mine) || isDeepStrictEqual(mine[k as keyof T], was[k as keyof T]))),
+  })
+  const list = <K extends "services" | "projects" | "faqs">(key: K) => (isDeepStrictEqual(saved[key], before[key]) ? now[key] : saved[key])
+  return {
+    ...saved,
+    settings: pick(saved.settings, before.settings, now.settings),
+    page: pick(saved.page ?? before.page, before.page, defaultPage),
+    services: list("services"),
+    projects: list("projects"),
+    faqs: list("faqs"),
+  }
 }
 
 const complete = (saved: Content | null): Content => {
-  const content = saved ?? (defaults as unknown as Content)
-  const { settings } = content
-  const page = { ...defaultPage, ...content.page }
-  return {
-    ...content,
-    settings: settings.heroImage === stock("photo-1504307651254-35680f356dfd") ? { ...settings, heroImage: "/brand/hero.webp" } : settings,
-    services: content.services.map((s) => ({ ...s, image: profilePhotos[s.image] ?? s.image })),
-    page: page.whyImage === stock("photo-1581092921461-eab62e97a780", "1200") ? { ...page, whyImage: "/brand/engineer.webp" } : page,
-  }
+  if (!saved) return { ...(defaults as unknown as Content), page: defaultPage }
+  const content = (saved.version ?? 1) < version ? upgrade(saved) : saved
+  return { ...content, page: { ...defaultPage, ...content.page } }
 }
 
 export const getContent = cache(async () => complete(await remembered()))
 /** Straight from the database: use this before changing and saving. */
 export const getFreshContent = async () => complete(await read())
 export async function saveContent(content: Content) {
-  await writeRecord(1, content)
+  await writeRecord(1, { ...content, version })
   if (useOnline) updateTag("website-content")
 }
 

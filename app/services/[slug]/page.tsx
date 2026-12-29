@@ -84,14 +84,14 @@ export default async function ServicePage({ params }: Props) {
       <section className="border-t border-border py-16">
         <div className="container mx-auto px-4">
           <h2 className="mb-6 font-serif text-2xl font-semibold">Other services</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {services.filter((s) => s.slug !== slug).map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
                 className="group rounded-2xl bg-muted p-5 transition-colors hover:bg-soft"
               >
-                <ServiceIcon name={s.icon} className="size-6 text-brand" />
+                <ServiceIcon name={s.icon} className="size-11" />
                 <p className="mt-3 font-medium">{s.title}</p>
                 <ArrowRight className="mt-3 size-4 text-brand transition-transform group-hover:translate-x-1" />
               </Link>

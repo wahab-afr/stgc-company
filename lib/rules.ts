@@ -49,6 +49,7 @@ export const factRules = { value: need("Number", { max: 30 }), label: need("Labe
 export const lineRules = { value: need("Text", { kind: "name", ...long }) }
 export const pairRules = { title: need("Heading", { kind: "name", max: 150 }), text: need("Details", { kind: "name", ...long }) }
 export const cardRules = { title: need("Title", { max: 150 }), description: need("Text", { kind: "name", ...long }) }
+export const modelRules = { title: cardRules.title, headline: may("Headline", { max: 80 }), description: cardRules.description }
 export const testimonialRules = {
   author: need("Name", { kind: "name", max: 80 }),
   role: may("Job title", { kind: "name", max: 80 }),

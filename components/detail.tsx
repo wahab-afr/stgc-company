@@ -24,7 +24,7 @@ export function DetailHero({
   return (
     <header className="relative overflow-hidden bg-background pt-20">
       <div className="container mx-auto grid items-center gap-10 px-4 pb-16 pt-10 lg:grid-cols-2 lg:gap-14">
-        <div>
+        <div className="relative z-10">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <Link href="/" className="py-2 hover:text-brand">Home</Link>
             <ChevronRight className="size-4" />

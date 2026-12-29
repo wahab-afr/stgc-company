@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Poppins } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { ContentProvider } from '@/components/content-provider'
@@ -11,12 +11,6 @@ export const dynamic = 'force-dynamic'
 const inter = Inter({ 
   subsets: ["latin"],
   variable: '--font-inter'
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ['500', '600', '700'],
-  variable: '--font-heading'
 });
 
 export const metadata: Metadata = {
@@ -41,7 +35,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth bg-background">
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <ContentProvider content={await getContent()}>{children}</ContentProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

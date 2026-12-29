@@ -63,8 +63,8 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
 
-            <h2 className="mt-12 font-serif text-3xl font-semibold">Site conditions</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {project.challenges.length > 0 && <h2 className="mt-12 font-serif text-3xl font-semibold">Site conditions</h2>}
+            <div className="mt-6 grid gap-4 empty:hidden sm:grid-cols-2">
               {project.challenges.map((c) => (
                 <div key={c.title} className="rounded-2xl bg-muted p-6">
                   <h3 className="font-serif text-lg font-semibold">{c.title}</h3>
@@ -83,13 +83,13 @@ export default async function ProjectPage({ params }: Props) {
                       href={`/services/${s.slug}`}
                       className="flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm transition-colors hover:border-primary hover:text-brand"
                     >
-                      <ServiceIcon name={s.icon} className="size-4 text-brand" />{s.title}
+                      <ServiceIcon name={s.icon} className="size-6" />{s.title}
                     </Link>
                   ))}
                 </div>
               </>
             )}
-            <p className="mt-10 text-xs text-muted-foreground">Photography is illustrative.</p>
+            <p className="mt-10 text-xs text-muted-foreground">Images are illustrative and do not document specific projects or company assets.</p>
           </div>
           <QuoteSidebar subject={`a project like ${project.title}`} />
         </div>

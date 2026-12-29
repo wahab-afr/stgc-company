@@ -29,7 +29,7 @@ export function Hero() {
           <motion.h1 {...enter(0.08)} className="mb-6 font-serif text-4xl font-semibold leading-[1.32] tracking-tight sm:text-5xl sm:leading-[1.32] xl:text-[3.2rem] xl:leading-[1.32]">
             {settings.heroTitle}{" "}
             {settings.heroHighlight && (
-              <span className="rounded-xl bg-primary box-decoration-clone px-3 [padding-block:0] text-primary-foreground">{settings.heroHighlight}</span>
+              <span className={`rounded-xl bg-primary box-decoration-clone px-3 [padding-block:0] text-primary-foreground ${settings.heroHighlight.length <= 14 ? "whitespace-nowrap" : ""}`}>{settings.heroHighlight}</span>
             )}{" "}
             {settings.heroTitleEnd}
           </motion.h1>
