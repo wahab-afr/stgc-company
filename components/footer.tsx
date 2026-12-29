@@ -32,8 +32,8 @@ export function Footer() {
     { icon: Instagram, href: settings.instagram, label: "Instagram" },
   ].filter((s) => s.href)
   return (
-    <footer className="dark relative overflow-hidden border-b-[14px] border-primary bg-background text-foreground">
-      <div className="container relative z-10 mx-auto px-4 pb-8 pt-20">
+    <footer className="dark relative overflow-hidden bg-background text-foreground">
+      <div className="container relative z-10 mx-auto px-4 pt-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <motion.div
@@ -138,26 +138,30 @@ export function Footer() {
             </div>
           </motion.div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-14 pt-7 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} STGC. All rights reserved.
-          </p>
-          <div className="flex flex-wrap justify-center gap-x-6">
-            {footerLinks.legal.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
-              >
-                {link.label}
-              </Link>
-            ))}
+      </div>
+      <Skyline className="mx-auto -mb-0.5 mt-4 block w-full max-w-6xl px-4 text-primary" />
+      {/* the skyline stands on this line; the copyright text is the last thing on the page */}
+      <div className="relative z-10 border-t-2 border-primary">
+        <div className="container mx-auto px-4 pb-24 pt-7 sm:pb-7">
+          {/* Bottom Bar */}
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row md:pr-20 min-[1440px]:pr-0">
+            <p className="text-muted-foreground text-sm">
+              © {new Date().getFullYear()} STGC. All rights reserved.
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-6">
+              {footerLinks.legal.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-      <Skyline className="mx-auto -mb-0.5 mt-4 block w-full max-w-6xl px-4 text-primary" />
     </footer>
   )
 }
