@@ -134,7 +134,8 @@ export function DocumentForm({
         <Card title={`${config.label} details`}>
           <label className="block space-y-1.5">
             <span className="block text-sm font-medium">From (your company)<span className="text-brand"> *</span></span>
-            <select name="companyId" value={companyId} onChange={(e) => setCompanyId(e.target.value)} className={inputClass}>
+            {/* onInput, not value + onChange: the form re-renders on input, which would put the old company back before onChange runs */}
+            <select name="companyId" defaultValue={companyId} onInput={(e) => setCompanyId(e.currentTarget.value)} className={inputClass}>
               {companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </label>
