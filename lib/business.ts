@@ -45,8 +45,8 @@ export const getDocs = cache(async (): Promise<Doc[]> => {
   return (await listRecords<Doc>()).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 })
 
-export async function getDoc(id: string): Promise<Doc | null> {
+export const getDoc = cache(async (id: string): Promise<Doc | null> => {
   await requireAdmin()
   const number = Number(id)
   return Number.isInteger(number) && number >= 1000 ? readRecord<Doc>(number) : null
-}
+})

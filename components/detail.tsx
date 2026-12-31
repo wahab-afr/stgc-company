@@ -1,7 +1,8 @@
 "use client"
+/* eslint-disable @next/next/no-img-element */
 
+import { SectionLink } from "@/components/section-link"
 import { useContent } from "@/components/content-provider"
-import Link from "next/link"
 import { ChevronRight, MessageCircle, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { sized, telHref, waHref } from "@/lib/types"
@@ -26,9 +27,9 @@ export function DetailHero({
       <div className="container mx-auto grid items-center gap-10 px-4 pb-16 pt-10 lg:grid-cols-2 lg:gap-14">
         <div className="relative z-10">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/" className="py-2 hover:text-brand">Home</Link>
+            <a href="/" className="py-2 hover:text-brand">Home</a>
             <ChevronRight className="size-4" />
-            <Link href={anchor} className="py-2 hover:text-brand">{section}</Link>
+            <SectionLink href={anchor} className="py-2 hover:text-brand">{section}</SectionLink>
             <ChevronRight className="size-4" />
             <span aria-current="page" className="text-foreground">{title}</span>
           </nav>
@@ -36,9 +37,10 @@ export function DetailHero({
           <h1 className="mt-6 text-balance font-serif text-4xl font-semibold leading-[1.12] tracking-tight md:text-5xl xl:text-6xl">{title}</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{text}</p>
         </div>
-        <div className="relative">
+        <div className="@container relative">
           <div className="absolute -inset-x-10 -bottom-24 -top-32 -skew-x-[28deg] rounded-[5rem] bg-soft" />
-          <div className="relative aspect-[4/3] rounded-3xl bg-cover bg-center" style={{ backgroundImage: `url('${sized(image, 1200)}')` }} />
+          {/* wide pictures show completely; tall ones are cut to 4:3 */}
+          <img src={sized(image, 1200)} alt={title} fetchPriority="high" className="relative max-h-[75cqw] min-h-[56.25cqw] w-full rounded-3xl object-cover" />
         </div>
       </div>
     </header>
@@ -50,7 +52,7 @@ export function QuoteSidebar({ subject }: { subject: string }) {
   const message = `Hello STGC, I would like a quote regarding: ${subject}`
   return (
     <aside className="h-fit dark rounded-3xl bg-background p-7 text-foreground lg:sticky lg:top-28">
-      <h2 className="font-serif text-2xl font-semibold">Request a quote</h2>
+      <h2 className="font-serif text-2xl font-semibold">Get a quote</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Tell us your location, timeline and scope. We will arrange a consultation and site visit.
       </p>
@@ -64,7 +66,7 @@ export function QuoteSidebar({ subject }: { subject: string }) {
           <a href={telHref(settings.phone)}><Phone /> {settings.phone}</a>
         </Button>
         <Button asChild variant="link" className="w-full">
-          <Link href="/#contact">Or use the enquiry form</Link>
+          <SectionLink href="/#contact">Get a Quote</SectionLink>
         </Button>
       </div>
     </aside>

@@ -1,32 +1,32 @@
 "use client"
 
 import { Document, Font, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer"
-import { grey, ink, orange, pale, soft } from "@/components/dashboard/pdf-theme"
+import { bold, grey, ink, orange, pale, soft, regular } from "@/components/dashboard/pdf-theme"
 import { PurchaseOrderPdf } from "@/components/dashboard/purchase-order-pdf"
-import { amountInWords, brandLogo, docConfig, formatDate, lineFils, money, totals, type Doc } from "@/lib/documents"
+import { amountInWords, brandLogo, docConfig, documentName, formatDate, lineFils, money, totals, type Doc } from "@/lib/documents"
 
 Font.registerHyphenationCallback((word) => [word])
 
 const line = "#dcdfe2"
 const s = StyleSheet.create({
-  page: { paddingTop: 34, paddingBottom: 62, paddingHorizontal: 38, fontFamily: "Helvetica", fontSize: 9, color: ink },
+  page: { paddingTop: 34, paddingBottom: 62, paddingHorizontal: 38, fontFamily: regular, fontSize: 9, color: ink },
   body: { fontSize: 9, lineHeight: 1.4 }, // always together, and not on the page itself: page numbers disappear with it
   bar: { position: "absolute", left: 0, right: 0, height: 9, backgroundColor: orange },
   row: { flexDirection: "row" },
-  bold: { fontFamily: "Helvetica-Bold" },
+  bold: { fontFamily: bold },
   grey: { color: grey },
   logoBox: { width: 62, height: 62, backgroundColor: ink, borderBottomWidth: 5, borderBottomColor: orange, alignItems: "center", justifyContent: "center" },
   label: { fontSize: 7.5, color: grey, textTransform: "uppercase", letterSpacing: 0.6 },
   box: { flex: 1, backgroundColor: soft, borderRadius: 6, padding: 10 },
-  th: { color: "#fff", fontFamily: "Helvetica-Bold", fontSize: 8.5 },
-  heading: { fontFamily: "Helvetica-Bold", color: ink, fontSize: 10, marginBottom: 3 },
+  th: { color: "#fff", fontFamily: bold, fontSize: 8.5 },
+  heading: { fontFamily: bold, color: ink, fontSize: 10, marginBottom: 3 },
   footer: { position: "absolute", bottom: 24, left: 38, right: 38, borderTopWidth: 1, borderTopColor: line, paddingTop: 6, flexDirection: "row", justifyContent: "space-between", fontSize: 7.5, color: grey },
 })
 const col = { n: { width: 24 }, d: { flex: 1, paddingRight: 8 }, q: { width: 42, textAlign: "right" }, u: { width: 44, textAlign: "center" }, r: { width: 72, textAlign: "right" }, a: { width: 82, textAlign: "right" } } as const
 
 function Line({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
-    <View style={[s.row, { justifyContent: "space-between", paddingVertical: 4, paddingHorizontal: 8 }, strong ? { backgroundColor: orange, color: ink, fontFamily: "Helvetica-Bold", fontSize: 10.5 } : { borderBottomWidth: 1, borderBottomColor: line }]}>
+    <View style={[s.row, { justifyContent: "space-between", paddingVertical: 4, paddingHorizontal: 8 }, strong ? { backgroundColor: orange, color: ink, fontFamily: bold, fontSize: 10.5 } : { borderBottomWidth: 1, borderBottomColor: line }]}>
       <Text>{label}</Text>
       <Text>{value}</Text>
     </View>
@@ -57,7 +57,7 @@ export function DocumentPdf({ doc, images }: { doc: Doc; images: { logo: string;
     .map((e) => ({ label: e.label, value: e.date ? formatDate(doc.extra[e.key]) : doc.extra[e.key] }))
 
   return (
-    <Document title={`${config.label} ${doc.number}`} author={company.name}>
+    <Document title={documentName(doc)} author={company.name}>
       <Page size="A4" style={s.page}>
         <View style={[s.bar, { top: 0 }]} fixed />
         <View style={[s.bar, { bottom: 0 }]} fixed />
@@ -176,10 +176,10 @@ export function DocumentPdf({ doc, images }: { doc: Doc; images: { logo: string;
           <View style={{ width: 180, justifyContent: "flex-end" }}>
             <Text style={{ borderTopWidth: 1, borderTopColor: grey, paddingTop: 4 }}>{config.signLeft}</Text>
           </View>
-          <View style={{ width: 220 }}>
+          <View style={{ width: 270 }}>
             <View style={[s.row, { height: 92, alignItems: "flex-end" }]}>
               {doc.stamped && images.stamp ? <Image src={images.stamp} style={{ width: 98, height: 90, objectFit: "contain" }} /> : null}
-              {doc.stamped && images.signature ? <Image src={images.signature} style={{ width: 122, height: 64, objectFit: "contain", marginLeft: images.stamp ? -8 : 0 }} /> : null}
+              {doc.stamped && images.signature ? <Image src={images.signature} style={{ width: 180, height: 90, objectFit: "contain", marginLeft: images.stamp ? -8 : 0 }} /> : null}
             </View>
             <Text style={{ borderTopWidth: 1, borderTopColor: grey, paddingTop: 4 }}>{config.signRight}</Text>
           </View>

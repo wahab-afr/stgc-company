@@ -1,14 +1,15 @@
 import { saveSettings } from "@/app/dashboard/actions"
 import { ActionForm, Field, ImageField, Rows } from "@/components/dashboard/form"
 import { factRules, settingsRules } from "@/lib/rules"
-import { getContent } from "@/lib/content"
+import { getFreshContent } from "@/lib/content"
+import { fingerprint } from "@/lib/fingerprint"
 
 export default async function SettingsPage() {
-  const { settings: s } = await getContent()
+  const { settings: s } = await getFreshContent()
   return (
     <>
       <h1 className="mb-6 font-serif text-3xl font-bold">Contact & Homepage</h1>
-      <ActionForm action={saveSettings} submit="Save changes">
+      <ActionForm action={saveSettings} base={fingerprint(s)} submit="Save changes">
         <h2 className="font-serif text-xl font-bold">Contact details</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field name="phone" rule={settingsRules.phone} defaultValue={s.phone} />

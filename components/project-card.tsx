@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, Calendar, MapPin } from "lucide-react"
+import { ArrowRight, Calendar, MapPin } from "lucide-react"
 import { sized } from "@/lib/types"
 import type { Project } from "@/lib/types"
 
@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.category}
       </span>
       <span className="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full bg-background/80 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-        <ArrowUpRight className="size-5" />
+        <ArrowRight className="size-5" />
       </span>
       <div className="absolute inset-x-0 bottom-0 p-6">
         <div className="mb-3 flex gap-4 text-xs text-foreground/80">

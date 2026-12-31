@@ -29,8 +29,8 @@ export const pageFields = [
     ["supportText", "Support text", "Our technical team handles maintenance, repairs and emergencies around the clock, supporting vehicles from one-tonne trucks to heavy trailers."],
   ] },
   { section: "Process section", fields: [
-    ["processEyebrow", "Small heading", "How We Work"],
-    ["processTitle", "Heading", "Our Proven Process"],
+    ["processEyebrow", "Small heading", "How we work"],
+    ["processTitle", "Heading", "Our proven process"],
     ["processText", "Text", "A streamlined approach that ensures every project is completed efficiently, safely, and to the highest standards."],
   ] },
   { section: "Projects section", fields: [
@@ -42,10 +42,10 @@ export const pageFields = [
   ] },
   { section: "Testimonials and FAQ headings", fields: [
     ["testimonialsEyebrow", "Testimonials small heading", "Testimonials"],
-    ["testimonialsTitle", "Testimonials heading", "What Our Clients Say"],
+    ["testimonialsTitle", "Testimonials heading", "What our clients say"],
     ["testimonialsText", "Testimonials text", "Trusted by leading companies across the UAE for our commitment to excellence."],
     ["faqEyebrow", "FAQ small heading", "FAQ"],
-    ["faqTitle", "FAQ heading", "Common Questions"],
+    ["faqTitle", "FAQ heading", "Common questions"],
   ] },
   { section: "Call to action box", fields: [
     ["ctaEyebrow", "Small heading", "From foundation to finish"],
@@ -54,8 +54,8 @@ export const pageFields = [
     ["ctaText", "Text", "Share your location, scope of work and target dates. For transport, include the load and route."],
   ] },
   { section: "Contact and footer", fields: [
-    ["contactEyebrow", "Contact small heading", "Contact Us"],
-    ["contactTitle", "Contact heading", "Get in Touch"],
+    ["contactEyebrow", "Contact small heading", "Contact us"],
+    ["contactTitle", "Contact heading", "Get in touch"],
     ["contactText", "Contact text", "Ready to discuss your project? Fill out the form below or reach out directly. We respond to all inquiries within 24 hours."],
     ["footerText", "Footer text", "Syed Transport & General Contracting LLC. We move, we build, we clear. From foundation to finish."],
   ] },
@@ -87,8 +87,8 @@ export const defaultPage: PageText = {
     { title: "Additional services", headline: "Per project", description: "Add skilled operators, site supervision, maintenance and insurance cover to suit the project." },
   ],
   steps: [
-    { title: "Consultation & Site Visit", description: "We begin with a thorough consultation to understand your needs, followed by an on-site assessment to evaluate requirements." },
-    { title: "Planning & Approval", description: "Our team develops a comprehensive plan, handles all necessary permits, and ensures full regulatory compliance." },
+    { title: "Consultation & site visit", description: "We begin with a thorough consultation to understand your needs, followed by an on-site assessment to evaluate requirements." },
+    { title: "Planning & approval", description: "Our team develops a comprehensive plan, handles all necessary permits, and ensures full regulatory compliance." },
     { title: "Execution", description: "With everything in place, we execute the project with precision, maintaining safety and quality at every step." },
     { title: "Delivery", description: "We complete the project on time and to specification, with full documentation and post-project support." },
   ],

@@ -28,10 +28,13 @@ export function clean(value: string, kind?: Kind): { value: string; problem?: st
   }
   if (kind && kind in decimals) {
     const plain = value.replace(/[,\s]/g, "")
-    const kept = plain.replace(/[^\d.]/g, "")
+    const minus = plain.startsWith("-") ? "-" : ""
+    const kept = minus + plain.replace(/[^\d.]/g, "")
     const [whole, ...rest] = kept.split(".")
     const places = decimals[kind]!
     const result = rest.length ? `${whole}.${rest.join("").slice(0, places)}` : whole
+    // keep the minus sign, so -5 is never silently turned into 5
+    if (minus) return { value: result, problem: "Negative values are not allowed." }
     if (kept !== plain) return { value: result, problem: "Only numbers are allowed here, e.g. 1500.50" }
     if (result !== kept) return { value: result, problem: `Use one decimal point and up to ${places} decimals.` }
     return { value: result }
@@ -50,11 +53,12 @@ export function check(raw: string, rule: Rule): string | null {
   if (!value) return rule.required ? `${label} is required.` : null
   if (value.length > max) return `${label} is too long (maximum ${max} characters).`
   if (rule.options && !rule.options.includes(value)) return "Choose one of the options."
-  // the PDF font only has Latin letters
-  if (rule.latin && /[^\n\t\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u20AC\u2122]/.test(value)) {
-    return "Use English letters only: other scripts and emoji cannot be printed in the PDF."
+  // the PDF fonts only have Latin and Arabic letters
+  if (rule.latin && /[^\n\t\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u20AC\u2122\u0600-\u06FF\u200E\u200F]/.test(value)) {
+    return "Use English or Arabic letters only: emoji and other scripts cannot be printed in the PDF."
   }
   const number = Number(value)
+  if ((kind === "amount" || kind === "quantity" || kind === "percent") && value.startsWith("-")) return `${label} cannot be negative.`
   switch (kind) {
     case "name":
       return /\p{L}/u.test(value) ? null : `${label} must contain letters, not only numbers or symbols.`

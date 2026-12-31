@@ -1,7 +1,7 @@
 "use client"
 
+import { SectionLink } from "@/components/section-link"
 import { useContent } from "@/components/content-provider"
-import Link from "next/link"
 import { PhoneCall } from "lucide-react"
 import { telHref } from "@/lib/types"
 import { Reveal } from "@/components/reveal"
@@ -31,7 +31,7 @@ export function Services() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href={telHref(settings.phone)} className="px-3 py-2 text-center font-semibold underline underline-offset-4">{settings.phone}</a>
             <Button asChild size="lg" className="h-12 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/85">
-              <Link href="/#contact">Talk to us</Link>
+              <SectionLink href="/#contact">Get a Quote</SectionLink>
             </Button>
           </div>
         </div>

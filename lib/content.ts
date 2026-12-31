@@ -5,7 +5,7 @@ import { unstable_cache, updateTag } from "next/cache"
 import { cache } from "react"
 import defaults from "./default-content.json"
 import old from "./old-content.json"
-import { defaultPage } from "./page-text"
+import { defaultPage, type PageText, type TextKey } from "./page-text"
 import { dataDir, readRecord, supabase, supabaseUrl, useOnline, useSupabase, writeRecord } from "./store"
 import type { Content } from "./types"
 
@@ -18,7 +18,27 @@ const read = () => readRecord<Content>(1)
 // Visitors get a remembered copy, so pages do not wait for the online database. Saving refreshes it at once.
 const remembered = useOnline ? unstable_cache(read, ["website-content"], { tags: ["website-content"], revalidate: 600 }) : read
 
-const version = 2
+const version = 3
+
+// Version 3: headings use sentence case. Only headings that still have the old standard text are changed.
+const recased: Partial<Record<TextKey, string>> = {
+  processEyebrow: "How We Work",
+  processTitle: "Our Proven Process",
+  testimonialsTitle: "What Our Clients Say",
+  faqTitle: "Common Questions",
+  contactEyebrow: "Contact Us",
+  contactTitle: "Get in Touch",
+}
+const recasedSteps = ["Consultation & Site Visit", "Planning & Approval"]
+
+function sentenceCase(page: PageText): PageText {
+  const changed = (Object.keys(recased) as TextKey[]).filter((key) => page[key] === recased[key])
+  return {
+    ...page,
+    ...Object.fromEntries(changed.map((key) => [key, defaultPage[key]])),
+    steps: page.steps.map((s) => (recasedSteps.includes(s.title) ? { ...s, title: s.title[0] + s.title.slice(1).toLowerCase() } : s)),
+  }
+}
 
 /**
  * Content saved before the company profile was added still holds the old texts and stock photos.
@@ -44,8 +64,10 @@ function upgrade(saved: Content): Content {
 
 const complete = (saved: Content | null): Content => {
   if (!saved) return { ...(defaults as unknown as Content), page: defaultPage }
-  const content = (saved.version ?? 1) < version ? upgrade(saved) : saved
-  return { ...content, page: { ...defaultPage, ...content.page } }
+  const from = saved.version ?? 1
+  const content = from < 2 ? upgrade(saved) : saved
+  const page = { ...defaultPage, ...content.page }
+  return { ...content, page: from < 3 ? sentenceCase(page) : page }
 }
 
 export const getContent = cache(async () => complete(await remembered()))

@@ -4,6 +4,7 @@ import { ActionForm, Field } from "@/components/dashboard/form"
 import { PictureField } from "@/components/dashboard/picture-field"
 import { getCompanies } from "@/lib/business"
 import { docTypes, standardTerms } from "@/lib/documents"
+import { fingerprint } from "@/lib/fingerprint"
 import { companyRules, termRules } from "@/lib/rules"
 
 export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {
@@ -13,7 +14,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <h1 className="mb-6 font-serif text-3xl font-bold">{c ? "Edit company" : "New company"}</h1>
-      <ActionForm action={saveCompany} submit="Save company" latin>
+      <ActionForm action={saveCompany} base={c && fingerprint(c)} submit="Save company" latin>
         <input type="hidden" name="id" value={c?.id ?? ""} />
         <Field name="name" rule={companyRules.name} defaultValue={c?.name} />
         <div className="grid gap-4 sm:grid-cols-2">

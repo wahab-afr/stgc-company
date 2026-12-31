@@ -1,5 +1,6 @@
 "use client"
 
+import { SectionLink } from "@/components/section-link"
 import { useContent } from "@/components/content-provider"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -7,7 +8,6 @@ import { Menu, X, Phone } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { telHref } from "@/lib/types"
-import Link from "next/link"
 
 const navLinks = [
   { href: "/#services", label: "Services" },
@@ -31,6 +31,19 @@ export function Navbar() {
   }, [])
 
   return (
+    <>
+    <AnimatePresence>
+      {isMobileMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          aria-hidden
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="fixed inset-0 z-40 bg-black/60 xl:hidden"
+        />
+      )}
+    </AnimatePresence>
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -43,20 +56,20 @@ export function Navbar() {
       <div className="container mx-auto px-4">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" aria-label="STGC home" className="shrink-0">
+          <a href="/" aria-label="STGC home" className="shrink-0">
             <Logo className="h-12 sm:h-14" />
-          </Link>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center gap-7">
             {navLinks.map((link) => (
-              <Link
+              <SectionLink
                 key={link.href}
                 href={link.href}
                 className="py-2 text-sm font-medium text-foreground/80 hover:text-brand transition-colors"
               >
                 {link.label}
-              </Link>
+              </SectionLink>
             ))}
           </div>
 
@@ -70,7 +83,7 @@ export function Navbar() {
               <span>{settings.phone}</span>
             </a>
             <Button asChild size="lg" className="rounded-full font-semibold">
-              <Link href="/#contact">Get a Quote</Link>
+              <SectionLink href="/#contact">Get a Quote</SectionLink>
             </Button>
           </div>
 
@@ -94,22 +107,24 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background border-b border-border"
+            // do not animate the height: framer-motion then resets the scroll position, and the links no longer reach their section
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="xl:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-background border-b border-border shadow-xl"
           >
             <div className="container mx-auto px-4 py-4">
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (
-                  <Link
+                  <SectionLink
                     key={link.href}
                     href={link.href}
                     className="text-sm font-medium text-foreground/80 hover:text-brand transition-colors py-2"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
-                  </Link>
+                  </SectionLink>
                 ))}
                 <div className="pt-4 border-t border-border">
                   <a
@@ -120,7 +135,7 @@ export function Navbar() {
                     <span>{settings.phone}</span>
                   </a>
                   <Button asChild className="w-full">
-                    <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
+                    <SectionLink href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</SectionLink>
                   </Button>
                 </div>
               </div>
@@ -129,5 +144,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   )
 }

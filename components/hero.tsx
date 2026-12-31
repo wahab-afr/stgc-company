@@ -1,20 +1,27 @@
 "use client"
 /* eslint-disable @next/next/no-img-element */
 
+import { SectionLink } from "@/components/section-link"
 import { useContent } from "@/components/content-provider"
 import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import { sized } from "@/lib/types"
+
+const heroSizes = (url: string) =>
+  url === "/brand/hero.webp" ? "/brand/hero-640.webp 640w, /brand/hero-800.webp 800w, /brand/hero-960.webp 960w, /brand/hero.webp 1400w"
+  : sized(url, 640) !== url ? [640, 960, 1400].map((w) => `${sized(url, w)} ${w}w`).join(", ")
+  : undefined
 
 export function Hero() {
   const { settings } = useContent()
   const still = useReducedMotion()
   // the profile picture has a clear background; an uploaded photo gets a frame instead
   const cutout = settings.heroImage.startsWith("/brand/")
+  // only moves, never hidden: the text and picture must show before JavaScript has loaded
   const enter = (delay: number) => ({
-    initial: { opacity: 0, y: still ? 0 : 24 },
-    animate: { opacity: 1, y: 0 },
+    initial: { y: still ? 0 : 24 },
+    animate: { y: 0 },
     transition: { duration: 0.6, delay },
   })
   return (
@@ -40,26 +47,30 @@ export function Hero() {
 
           <motion.div {...enter(0.24)} className="flex flex-col gap-3 sm:flex-row">
             <Button size="lg" className="h-12 rounded-full px-7 text-base font-semibold" asChild>
-              <Link href="/#contact">Request a Quote <ArrowRight className="size-5" /></Link>
+              <SectionLink href="/#contact">Get a Quote <ArrowRight className="size-5" /></SectionLink>
             </Button>
             <Button size="lg" variant="outline" className="h-12 rounded-full border-foreground/20 px-7 text-base font-semibold" asChild>
-              <Link href="/#services">Our Services</Link>
+              <SectionLink href="/#services">Our Services</SectionLink>
             </Button>
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: still ? 1 : 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.1 }} className="relative">
+        <div className="relative">
           <svg viewBox="450 0 510 540" preserveAspectRatio="none" aria-hidden className="absolute -inset-x-6 -top-36 h-[calc(100%+15rem)] w-[calc(100%+3rem)] fill-soft lg:-right-24 lg:w-[calc(100%+7.5rem)]">
             <path d="M479.6 0H765L657.4 135.6C568.5 241.6 414.2 138.8 479.6 0Z" />
             <path d="M935.8 540H627L737.2 401.5C836.5 283 1009 398 935.8 540Z" />
           </svg>
           <img
-            src={settings.heroImage}
+            src={sized(settings.heroImage, 1400)}
+            srcSet={heroSizes(settings.heroImage)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            width={1400}
+            height={1077}
             alt="STGC engineers, trucks and heavy equipment"
             fetchPriority="high"
-            className={cutout ? "relative w-full" : "relative aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"}
+            className={cutout ? "relative h-auto w-full" : "relative aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"}
           />
-        </motion.div>
+        </div>
       </div>
 
       <div className="container relative z-10 mx-auto px-4">

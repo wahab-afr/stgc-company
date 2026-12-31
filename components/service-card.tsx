@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 import { sized } from "@/lib/types"
@@ -11,10 +12,7 @@ export function ServiceCard({ service }: { service: Service }) {
       className="group flex h-full flex-col overflow-hidden rounded-3xl bg-muted outline-none transition-all hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
     >
       <div className="h-40 overflow-hidden sm:h-48">
-        <div
-          className="size-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-          style={{ backgroundImage: `url('${sized(service.image, 800)}')` }}
-        />
+        <img src={sized(service.image, 800)} alt={`${service.title} work`} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </div>
       <div className="flex items-center gap-4 bg-soft px-6 py-4">
         <ServiceIcon name={service.icon} className="size-12 shrink-0" />

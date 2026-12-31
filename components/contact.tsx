@@ -17,6 +17,35 @@ import {
 import { Card, CardContent } from "@/components/ui/card"
 import { SectionHeading } from "@/components/section-heading"
 import { telHref, waHref } from "@/lib/types"
+import { check, type Errors, type Rule } from "@/lib/validate"
+
+const rules: Record<string, Rule> = {
+  name: { label: "Full name", kind: "name", required: true, max: 80 },
+  email: { label: "Email", kind: "email", required: true, max: 120 },
+  phone: { label: "Phone number", kind: "phone" },
+  message: { label: "Message", kind: "name", required: true, max: 1000 },
+}
+
+function problemWith(field: string, raw: FormDataEntryValue | null) {
+  const value = String(raw ?? "").trim()
+  const problem = check(value, rules[field])
+  if (problem) return problem
+  if (field === "name" && value.length < 2) return "Enter your full name."
+  if (field === "message" && value.length < 10) return "Tell us a little more about the job (at least 10 characters)."
+  return null
+}
+
+const inputProps = (field: string, error?: string) => ({
+  id: field,
+  name: field,
+  maxLength: rules[field].max,
+  "aria-invalid": Boolean(error),
+  "aria-describedby": error ? `${field}-error` : undefined,
+})
+
+function Problem({ field, text }: { field: string; text?: string }) {
+  return text ? <p id={`${field}-error`} role="alert" className="text-sm text-red-600">{text}</p> : null
+}
 
 export function Contact() {
   const { settings, services, page } = useContent()
@@ -29,19 +58,44 @@ export function Contact() {
   ]
   const [service, setService] = useState("")
 
+  const [errors, setErrors] = useState<Errors>({})
+  const [sent, setSent] = useState("") // the WhatsApp link of the last enquiry
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const message = [
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const found: Errors = {}
+    for (const field of Object.keys(rules)) {
+      const problem = problemWith(field, data.get(field))
+      if (problem) found[field] = problem
+    }
+    setErrors(found)
+    setSent("")
+    const first = Object.keys(found)[0]
+    if (first) return form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+    const text = (field: string) => String(data.get(field) ?? "").trim()
+    const link = waHref(settings.whatsapp, [
       "New enquiry from the STGC website",
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone") || "-"}`,
+      `Name: ${text("name")}`,
+      `Email: ${text("email")}`,
+      `Phone: ${text("phone") || "-"}`,
       `Service: ${service || "-"}`,
       "",
-      data.get("message"),
-    ].join("\n")
-    window.open(waHref(settings.whatsapp, message), "_blank", "noopener,noreferrer")
+      text("message"),
+    ].join("\n"))
+    window.open(link, "_blank", "noopener,noreferrer")
+    setSent(link)
+  }
+
+  // while typing: clear a message as soon as the field is right
+  const handleInput = (e: React.FormEvent<HTMLFormElement>) => {
+    const { name, value } = e.target as HTMLInputElement
+    if (sent) setSent("")
+    if (!errors[name]) return
+    const { [name]: _, ...rest } = errors
+    const problem = problemWith(name, value)
+    setErrors(problem ? { ...rest, [name]: problem } : rest)
   }
 
   return (
@@ -59,7 +113,7 @@ export function Contact() {
           >
             <Card className="h-full rounded-3xl border-0 bg-card shadow-none">
               <CardContent className="p-6 md:p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form noValidate onSubmit={handleSubmit} onInput={handleInput} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label
@@ -69,12 +123,12 @@ export function Contact() {
                         Full Name
                       </label>
                       <Input
-                        id="name"
-                        name="name"
+                        {...inputProps("name", errors.name)}
+                        autoComplete="name"
                         placeholder="Your name"
-                        required
                         className="h-11 border-input bg-background"
                       />
+                      <Problem field="name" text={errors.name} />
                     </div>
                     <div className="space-y-2">
                       <label
@@ -84,13 +138,13 @@ export function Contact() {
                         Email
                       </label>
                       <Input
-                        id="email"
-                        name="email"
+                        {...inputProps("email", errors.email)}
+                        autoComplete="email"
                         type="email"
                         placeholder="your@email.com"
-                        required
                         className="h-11 border-input bg-background"
                       />
+                      <Problem field="email" text={errors.email} />
                     </div>
                   </div>
 
@@ -103,12 +157,13 @@ export function Contact() {
                         Phone Number
                       </label>
                       <Input
-                        id="phone"
-                        name="phone"
+                        {...inputProps("phone", errors.phone)}
+                        autoComplete="tel"
                         type="tel"
-                        placeholder="+971 XX XXX XXXX"
+                        placeholder="+971 50 123 4567"
                         className="h-11 border-input bg-background"
                       />
+                      <Problem field="phone" text={errors.phone} />
                     </div>
                     <div className="space-y-2">
                       <label
@@ -140,19 +195,27 @@ export function Contact() {
                       Message
                     </label>
                     <Textarea
-                      id="message"
-                      name="message"
+                      {...inputProps("message", errors.message)}
                       placeholder="Tell us about your project..."
                       rows={5}
-                      required
                       className="min-h-64 resize-none border-input bg-background"
                     />
+                    <Problem field="message" text={errors.message} />
                   </div>
 
                   <Button type="submit" size="lg" className="h-12 w-full rounded-full text-base font-semibold">
                     Send via WhatsApp
                     <Send className="w-5 h-5 ml-2" />
                   </Button>
+                  <div role="status">
+                    {sent && (
+                      <p className="rounded-2xl bg-soft px-5 py-4 text-sm leading-relaxed">
+                        <strong>Almost done: now press Send in WhatsApp.</strong> We receive your enquiry only after that.
+                        WhatsApp did not open? <a href={sent} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Open it again</a> or
+                        write to <a href={`mailto:${settings.email}`} className="font-semibold underline">{settings.email}</a>.
+                      </p>
+                    )}
+                  </div>
                   <p className="text-center text-xs text-muted-foreground">
                     Opens WhatsApp with your details filled in. Prefer email? Write to{" "}
                     <a href={`mailto:${settings.email}`} className="text-brand underline">{settings.email}</a>

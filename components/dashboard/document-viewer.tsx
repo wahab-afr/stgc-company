@@ -5,8 +5,10 @@ import { createPortal } from "react-dom"
 import Link from "next/link"
 import { ArrowLeft, Download, Pencil, Printer, Share2, Trash2 } from "lucide-react"
 import { removeDocument } from "@/app/dashboard/business-actions"
+import { reach } from "@/components/dashboard/form"
 import { Button } from "@/components/ui/button"
-import { docConfig, money, totals, type Doc } from "@/lib/documents"
+import { trimImage } from "@/lib/trim-image"
+import { docConfig, documentName, money, totals, type Doc } from "@/lib/documents"
 
 // Phones and tablets cannot show a PDF inside a page, so draw its pages as pictures there
 async function drawPages(blob: Blob) {
@@ -43,15 +45,15 @@ export function DocumentViewer({ doc, images }: { doc: Doc; images: { logo: stri
     let active = true
     async function build() {
       const [{ pdf }, { DocumentPdf }] = await Promise.all([import("@react-pdf/renderer"), import("./document-pdf")])
-      const blob = await pdf(<DocumentPdf doc={doc} images={images} />).toBlob()
+      const [stamp, signature] = await Promise.all([trimImage(images.stamp), trimImage(images.signature)])
+      const blob = await pdf(<DocumentPdf doc={doc} images={{ ...images, stamp, signature }} />).toBlob()
       if (!active) return
       const touch = !navigator.pdfViewerEnabled || matchMedia("(pointer: coarse)").matches
       const drawn = touch ? await drawPages(blob).catch(() => []) : undefined
       if (!active) return
       setPages(drawn)
-      const name = `${label} - ${doc.party.name}`.replace(/[^\w .-]+/g, "-").slice(0, 100)
       url = URL.createObjectURL(blob)
-      setFile({ blob: new File([blob], `${name}.pdf`, { type: "application/pdf" }), url })
+      setFile({ blob: new File([blob], `${documentName(doc)}.pdf`, { type: "application/pdf" }), url })
     }
     build().catch(() => setMessage("Could not create the PDF. Edit the document and check its logo, stamp and signature images."))
     return () => {
@@ -101,7 +103,7 @@ export function DocumentViewer({ doc, images }: { doc: Doc; images: { logo: stri
           variant="ghost"
           onClick={async () => {
             if (!confirm(`Delete ${label}? This cannot be undone.`)) return
-            const result = await removeDocument(doc.id)
+            const result = await reach(() => removeDocument(doc.id))
             if (result?.error) setMessage(result.error)
           }}
         >

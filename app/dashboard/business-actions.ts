@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth"
 import { getCompanies, getDoc, getDocs } from "@/lib/business"
 import { docConfig, docTypes, totals, type Company, type Doc, type DocType } from "@/lib/documents"
 import { companyRules, docRules, extraRules, itemBlank, itemRules, partyRules, poItemRules, termRules } from "@/lib/rules"
+import { assertUnchanged } from "@/lib/fingerprint"
 import { deleteRecord, writeRecord } from "@/lib/store"
 import { FieldErrors, FormReader } from "@/lib/validate"
 import type { State } from "./actions"
@@ -31,6 +32,7 @@ export async function saveDocument(_: State, data: FormData): Promise<State> {
     const [companies, docs] = await Promise.all([getCompanies(), getDocs()])
     const existing = id ? docs.find((d) => d.id === id) : undefined
     if (id && !existing) throw new Error("This document no longer exists.")
+    if (existing) assertUnchanged(data, existing)
     const type = (existing?.type ?? data.get("type")) as DocType
     if (!docTypes.includes(type)) throw new Error("Unknown document type.")
     const config = docConfig[type]
@@ -98,6 +100,7 @@ export async function saveCompany(_: State, data: FormData): Promise<State> {
     const id = String(data.get("id") ?? "")
     const index = companies.findIndex((c) => c.id === id)
     if (id && index < 0) throw new Error("This company no longer exists.")
+    if (id) assertUnchanged(data, companies[index])
     const form = new FormReader(data, true)
     const company: Company = {
       ...form.fields(companyRules),

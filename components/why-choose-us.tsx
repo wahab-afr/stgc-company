@@ -31,7 +31,7 @@ export function WhyChooseUs() {
             </Reveal>
           </div>
           <Reveal className="relative min-h-80">
-            <img src={sized(page.whyImage, 1200)} alt="" loading="lazy" className="absolute inset-0 size-full rounded-3xl object-cover" />
+            <img src={sized(page.whyImage, 1200)} alt="STGC site engineering and supervision" loading="lazy" className="absolute inset-0 size-full rounded-3xl object-cover" />
           </Reveal>
         </div>
       </section>
@@ -87,7 +87,7 @@ export function WhyChooseUs() {
             ))}
           </div>
           <Reveal className="dark relative mt-6 overflow-hidden rounded-3xl bg-background text-foreground">
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/brand/truck.webp')" }} />
+            <img src="/brand/truck.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
             <div className="relative max-w-3xl px-7 py-12 md:px-10">
               <h3 className="text-2xl font-semibold md:text-3xl">{page.supportTitle}</h3>

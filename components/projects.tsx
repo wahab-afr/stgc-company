@@ -3,7 +3,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useContent } from "@/components/content-provider"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
@@ -24,7 +24,7 @@ function ProjectItem({ project, dark }: { project: Project; dark: boolean }) {
         </span>
         <span className="flex items-center gap-2 text-sm text-muted-foreground">
           {project.location}
-          <ArrowUpRight className="size-4 text-brand transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowRight className="size-4 text-brand transition-transform group-hover:translate-x-0.5" />
         </span>
       </span>
       <h4 className={`mt-4 text-lg font-semibold ${dark ? "text-brand" : ""}`}>{project.title}</h4>
@@ -102,7 +102,7 @@ export function Projects() {
                     <span className="rounded-full bg-soft px-4 py-1 text-sm font-semibold">{span}</span>
                   </div>
                   <div className="relative min-h-60 flex-1">
-                    <img src={sized(items[0].image, 1000)} alt="" loading="lazy" className="absolute inset-0 size-full rounded-3xl object-cover" />
+                    <img src={sized(items[0].image, 1000)} alt={`${category}: illustrative photo`} loading="lazy" className="absolute inset-0 size-full rounded-3xl object-cover" />
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">

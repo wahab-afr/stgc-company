@@ -2,18 +2,19 @@ import { notFound } from "next/navigation"
 import { saveProject } from "@/app/dashboard/actions"
 import { ActionForm, Field, ImageField, Rows } from "@/components/dashboard/form"
 import { factRules, lineRules, pairRules, projectRules } from "@/lib/rules"
-import { getContent } from "@/lib/content"
+import { getFreshContent } from "@/lib/content"
+import { fingerprint } from "@/lib/fingerprint"
 
 export default async function EditProject({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { projects, services } = await getContent()
+  const { projects, services } = await getFreshContent()
   const project = projects.find((p) => p.slug === slug)
   if (!project && slug !== "new") notFound()
 
   return (
     <>
       <h1 className="mb-6 font-serif text-3xl font-bold">{project ? "Edit project" : "New project"}</h1>
-      <ActionForm key={slug} action={saveProject} submit="Save project">
+      <ActionForm key={slug} action={saveProject} base={project && fingerprint(project)} submit="Save project">
         <input type="hidden" name="slug" value={project?.slug ?? ""} />
         <Field name="title" rule={projectRules.title} defaultValue={project?.title} />
         <div className="grid gap-4 sm:grid-cols-3">

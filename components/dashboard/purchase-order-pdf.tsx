@@ -1,23 +1,23 @@
 "use client"
 
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer"
-import { grey, ink, orange, pale } from "@/components/dashboard/pdf-theme"
-import { amountInWords, brandLogo, lineFils, longDate, money, toFils, totals, type Doc } from "@/lib/documents"
+import { bold, grey, ink, orange, pale, regular } from "@/components/dashboard/pdf-theme"
+import { amountInWords, brandLogo, documentName, lineFils, longDate, money, toFils, totals, type Doc } from "@/lib/documents"
 
 const line = "#a3a9ae", red = "#b42318"
 const border = `0.75 solid ${line}`
 const s = StyleSheet.create({
-  page: { paddingTop: 30, paddingBottom: 46, paddingHorizontal: 34, fontFamily: "Helvetica", fontSize: 8.5, color: ink },
+  page: { paddingTop: 30, paddingBottom: 46, paddingHorizontal: 34, fontFamily: regular, fontSize: 8.5, color: ink },
   bar: { position: "absolute", left: 0, right: 0, height: 9, backgroundColor: orange },
   row: { flexDirection: "row" },
   text: { fontSize: 8.5, lineHeight: 1.35 }, // always together, and not on the page itself: page numbers disappear with it
-  bold: { fontFamily: "Helvetica-Bold" },
+  bold: { fontFamily: bold },
   grey: { color: grey },
-  red: { color: red, fontFamily: "Helvetica-Bold" },
+  red: { color: red, fontFamily: bold },
   grid: { borderTop: border, borderLeft: border },
   cell: { borderRight: border, borderBottom: border, paddingTop: 4.5, paddingBottom: 2.5, paddingHorizontal: 6 },
-  label: { backgroundColor: pale, color: ink, fontFamily: "Helvetica-Bold" },
-  th: { backgroundColor: ink, color: "#fff", fontFamily: "Helvetica-Bold", paddingVertical: 6, textAlign: "center" },
+  label: { backgroundColor: pale, color: ink, fontFamily: bold },
+  th: { backgroundColor: ink, color: "#fff", fontFamily: bold, paddingVertical: 6, textAlign: "center" },
   logoBox: { width: 56, height: 56, backgroundColor: ink, borderBottomWidth: 4, borderBottomColor: orange, alignItems: "center", justifyContent: "center" },
   footer: { position: "absolute", bottom: 20, left: 34, right: 34, borderTop: border, paddingTop: 5, flexDirection: "row", justifyContent: "space-between", fontSize: 7.5, color: grey },
 })
@@ -99,7 +99,7 @@ function Signatures({ doc, images }: { doc: Doc; images: Images }) {
           <Text style={[s.bold, { color: ink }]}>{doc.company.name}</Text>
           <View style={[s.row, { height: 92, alignItems: "center", marginTop: 4 }]}>
             {doc.stamped && images.stamp ? <Image src={images.stamp} style={{ width: 98, height: 90, objectFit: "contain" }} /> : null}
-            {doc.stamped && images.signature ? <Image src={images.signature} style={{ width: 116, height: 60, objectFit: "contain", marginLeft: images.stamp ? -8 : 0 }} /> : null}
+            {doc.stamped && images.signature ? <Image src={images.signature} style={{ width: 150, height: 90, objectFit: "contain", marginLeft: images.stamp ? -8 : 0 }} /> : null}
           </View>
           <View style={{ borderTop: border, paddingTop: 4 }}>
             {doc.extra.signatory ? <Text style={s.bold}>{doc.extra.signatory}</Text> : null}
@@ -163,7 +163,7 @@ export function PurchaseOrderPdf({ doc, images }: { doc: Doc; images: Images }) 
   ]
 
   return (
-    <Document title={`Purchase Order ${doc.number}`} author={company.name}>
+    <Document title={documentName(doc)} author={company.name}>
       <Page size="A4" style={s.page}>
         <Header doc={doc} logo={images.logo} />
         <View style={[s.text, { flexGrow: 1 }]}>
@@ -229,7 +229,7 @@ export function PurchaseOrderPdf({ doc, images }: { doc: Doc; images: Images }) 
               ))}
             </View>
           </View>
-          <View style={[s.row, { backgroundColor: orange, color: ink, fontFamily: "Helvetica-Bold", fontSize: 10 }]}>
+          <View style={[s.row, { backgroundColor: orange, color: ink, fontFamily: bold, fontSize: 10 }]}>
             <Text style={[s.cell, { flex: 1, textAlign: "right", paddingRight: 10, paddingVertical: 5 }]}>Total Amount AED</Text>
             <Text style={[s.cell, { width: 80, textAlign: "right", paddingVertical: 5 }]}>{money(sum.total)}</Text>
           </View>

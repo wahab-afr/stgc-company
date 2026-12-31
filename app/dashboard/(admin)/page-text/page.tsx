@@ -1,12 +1,13 @@
 import Link from "next/link"
 import { savePage } from "@/app/dashboard/actions"
 import { ActionForm, Field, ImageField, Rows } from "@/components/dashboard/form"
-import { getContent } from "@/lib/content"
+import { getFreshContent } from "@/lib/content"
+import { fingerprint } from "@/lib/fingerprint"
 import { cardRules, factRules, modelRules, pageRules } from "@/lib/rules"
 import { pageFields } from "@/lib/page-text"
 
 export default async function PageTextPage() {
-  const { page } = await getContent()
+  const { page } = await getFreshContent()
   return (
     <>
       <h1 className="mb-2 font-serif text-3xl font-bold">Landing Page Text</h1>
@@ -14,7 +15,7 @@ export default async function PageTextPage() {
         The top section, phone and email are under{" "}
         <Link href="/dashboard/settings" className="text-brand underline">Contact & Homepage</Link>.
       </p>
-      <ActionForm action={savePage} submit="Save changes">
+      <ActionForm action={savePage} base={fingerprint(page)} submit="Save changes">
         {pageFields.map((s) => (
           <section key={s.section} className="space-y-4 rounded-xl border border-border bg-card p-5">
             <h2 className="font-serif text-xl font-bold">{s.section}</h2>

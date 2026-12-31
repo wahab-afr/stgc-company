@@ -1,5 +1,6 @@
 "use client"
 
+import { SectionLink } from "@/components/section-link"
 import { useContent } from "@/components/content-provider"
 import { motion } from "framer-motion"
 import { telHref } from "@/lib/types"
@@ -16,9 +17,9 @@ const footerLinks = {
     { label: "Contact", href: "/#contact" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy", href: "#" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookies" },
   ],
 }
 
@@ -42,7 +43,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <Link href="/" aria-label="STGC home" className="mb-6 inline-block"><Logo light className="h-16" /></Link>
+            <a href="/" aria-label="STGC home" className="mb-6 inline-block"><Logo light className="h-16" /></a>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">{page.footerText}</p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -66,7 +67,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <h4 className="mb-5 font-serif text-lg font-semibold">
-              Our Services
+              Our services
             </h4>
             <ul className="space-y-1">
               {serviceLinks.map((link) => (
@@ -95,12 +96,12 @@ export function Footer() {
             <ul className="space-y-1">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <Link
+                  <SectionLink
                     href={link.href}
                     className="inline-block py-1.5 text-muted-foreground hover:text-brand transition-colors text-sm"
                   >
                     {link.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
@@ -114,7 +115,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <h4 className="mb-5 font-serif text-lg font-semibold">
-              Contact Us
+              Contact us
             </h4>
             <div className="space-y-4 text-sm">
               <p className="text-muted-foreground">

@@ -55,7 +55,7 @@ export type Settings = {
 }
 
 export type Content = {
-  version?: number // 2: saved after the company profile texts were added
+  version?: number // 2: company profile texts added, 3: headings in sentence case
   page: PageText
   settings: Settings
   services: Service[]
@@ -64,9 +64,14 @@ export type Content = {
   faqs: { q: string; a: string }[]
 }
 
+// The two large profile photos have an 800 px copy
+const withSmallCopy = ["/brand/sign.webp", "/brand/site.webp"]
+
 // ImageKit can resize on the fly, which saves bandwidth
 export const sized = (url: string, width: number) =>
-  url.startsWith("https://ik.imagekit.io/") ? `${url}?tr=w-${width}` : url
+  url.startsWith("https://ik.imagekit.io/") ? `${url}?tr=w-${width}`
+  : width <= 800 && withSmallCopy.includes(url) ? url.replace(".webp", "-800.webp")
+  : url
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`
 export const waHref = (number: string, text?: string) =>

@@ -124,6 +124,10 @@ Confidentiality & Non-Disclosure:
 The terms of this order are confidential. Neither party shall disclose them to any other person or company, except where needed to carry out the order or required by law.`
 export const standardTerms = (type: DocType, company?: Pick<Company, "terms">) => company?.terms[type] || (type === "po" ? poTerms : "")
 
+/** "Invoice INV-0001 - Client": the page title and the name of the PDF file */
+export const documentName = (doc: Pick<Doc, "type" | "number" | "party">) =>
+  `${docConfig[doc.type].label} ${doc.number} - ${doc.party.name}`.replace(/[^\p{L}\p{M}\p{N}_ .-]+/gu, "-").slice(0, 100)
+
 // All money is calculated in whole fils to avoid rounding errors
 export const toFils = (value: string) => Math.round((Number(value) || 0) * 100)
 // quantities have up to 3 decimals and VAT up to 2, so both are made whole before multiplying

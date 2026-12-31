@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const { services, projects } = await getContent()
   const service = services.find((s) => s.slug === slug)
-  return service ? { title: `${service.title} | STGC`, description: service.summary } : {}
+  return service ? { title: `${service.title} | STGC`, description: service.summary } : { title: "Page not found | STGC" }
 }
 
 export default async function ServicePage({ params }: Props) {

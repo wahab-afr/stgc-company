@@ -2,7 +2,7 @@
 
 import { fileClass, inputClass } from "@/components/dashboard/input-class"
 import { createContext, startTransition, useActionState, useCallback, useContext, useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
+import { unstable_rethrow, useRouter } from "next/navigation"
 import { AlertCircle, CheckCircle2, Plus, Trash2 } from "lucide-react"
 import { removeItem, uploadImage, type State } from "@/app/dashboard/actions"
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,16 @@ const FormContext = createContext<{
 }>({ errors: {}, latin: false, setError: () => {}, clearRows: () => {} })
 
 export const useFieldErrors = () => useContext(FormContext).errors
+
+/** Runs a server action. A lost connection becomes a message instead of an error page. */
+export async function reach(work: () => Promise<State>, kept = ""): Promise<State> {
+  try {
+    return await work()
+  } catch (e) {
+    unstable_rethrow(e) // redirects are thrown too
+    return { error: `${navigator.onLine ? "Could not reach the server." : "No internet connection."}${kept} Check your connection and try again.` }
+  }
+}
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 const controls = (root: ParentNode) => [...root.querySelectorAll<Control>("[data-rule]")]
@@ -34,17 +44,23 @@ function findErrors(form: HTMLFormElement) {
 export function ActionForm({
   action,
   submit,
+  base,
   latin = false,
   footer,
   children,
 }: {
   action: (state: State, form: FormData) => Promise<State>
   submit: string
+  base?: string // fingerprint of the saved data this form was opened with
   latin?: boolean
   footer?: React.ReactNode
   children: React.ReactNode
 }) {
-  const [state, run, pending] = useActionState(action, {})
+  const [state, run, pending] = useActionState(
+    (previous: State, data: FormData) => reach(() => action(previous, data), " Everything you typed is still here."),
+    {}
+  )
+  const [opened, setOpened] = useState(base)
   const [errors, setErrors] = useState<Errors>({})
   const [notice, setNotice] = useState<{ bad: boolean; text: string }>()
   const ref = useRef<HTMLFormElement>(null)
@@ -62,6 +78,7 @@ export function ActionForm({
   // messages that came back from the server
   useEffect(() => {
     setErrors(state.errors ?? {})
+    if (state.base) setOpened(state.base)
     if (state.errors) showFirst(state.errors)
     setNotice(state.error ? { bad: true, text: state.error } : state.ok ? { bad: false, text: state.ok } : undefined)
   }, [state, showFirst])
@@ -101,6 +118,7 @@ export function ActionForm({
           startTransition(() => run(data))
         }}
       >
+        {opened && <input type="hidden" name="base" value={opened} />}
         {children}
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border bg-[var(--form-bar,var(--muted))] py-4 [@media(max-height:500px)]:static">
           <Button type="submit" size="lg" disabled={pending}>{pending ? "Please wait..." : submit}</Button>
@@ -268,7 +286,7 @@ export function ImageField({ name, rule, defaultValue = "" }: { name: string; ru
       if (result.url) setUrl(result.url)
       else setError(name, result.error ?? "Upload failed.")
     } catch {
-      setError(name, "Upload failed. Use a JPG, PNG or WebP photo.")
+      setError(name, navigator.onLine ? "Upload failed. Use a JPG, PNG or WebP photo." : "No internet connection. Choose the photo again when you are online.")
     } finally {
       setUploading(false)
       input.value = ""
@@ -353,7 +371,7 @@ export function DeleteButton({ kind, slug, title }: { kind: "projects" | "servic
       onClick={async () => {
         if (!confirm(`Delete "${title}"? This cannot be undone.`)) return
         setPending(true)
-        const result = await removeItem(kind, slug)
+        const result = await reach(() => removeItem(kind, slug))
         if (result.error) alert(result.error)
         router.refresh()
         setPending(false)

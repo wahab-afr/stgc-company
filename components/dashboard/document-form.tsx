@@ -8,6 +8,7 @@ import { ActionForm, Card, Field, useRows } from "@/components/dashboard/form"
 import { inputClass } from "@/components/dashboard/input-class"
 import { Button } from "@/components/ui/button"
 import { amountInWords, docConfig, lineFils, money, standardTerms, totals, type Company, type Doc, type DocType, type Item, type Party } from "@/lib/documents"
+import { trimImage } from "@/lib/trim-image"
 import { docRules, extraRules, itemBlank, itemRules, partyRules, poItemRules } from "@/lib/rules"
 
 export type FormCompany = Omit<Company, "logo" | "bank" | "website">
@@ -63,9 +64,21 @@ function Items({ po, initial, live, onChange }: { po: boolean; initial: Item[]; 
   )
 }
 
+/** Stamp or signature preview, cut to its ink like in the PDF. */
+function Mark({ src, alt }: { src: string; alt: string }) {
+  const [shown, setShown] = useState<string>()
+  useEffect(() => {
+    let active = true
+    trimImage(src).then((result) => active && setShown(result))
+    return () => { active = false }
+  }, [src])
+  return shown ? <img src={shown} alt={alt} className="h-28 max-w-56 object-contain" /> : null
+}
+
 export function DocumentForm({
   type,
   doc,
+  base,
   companies,
   numbers,
   parties,
@@ -73,6 +86,7 @@ export function DocumentForm({
 }: {
   type: DocType
   doc?: Doc
+  base?: string
   companies: FormCompany[]
   numbers: Record<string, string>
   parties: Party[]
@@ -123,6 +137,7 @@ export function DocumentForm({
   return (
     <ActionForm
       action={saveDocument}
+      base={base}
       submit={doc ? `Update ${config.label}` : `Generate ${config.label}`}
       latin
       footer={<p className="text-right"><span className="block text-xs text-muted-foreground">{sum.advance > 0 ? "Balance due" : "Total"}</span><span className="font-serif text-xl font-bold tabular-nums">AED {money(sum.balance)}</span></p>}
@@ -218,8 +233,8 @@ export function DocumentForm({
           </label>
           {stamped && (company?.stamp || company?.signature ? (
             <div className="flex w-fit max-w-full flex-wrap items-end gap-x-6 gap-y-2 rounded-lg bg-white p-4" data-marks>
-              {company.stamp && <img src={company.stamp} alt="Company stamp" className="h-28 object-contain" />}
-              {company.signature && <img src={company.signature} alt="Signature" className="h-16 object-contain" />}
+              {company.stamp && <Mark src={company.stamp} alt="Company stamp" />}
+              {company.signature && <Mark src={company.signature} alt="Signature" />}
             </div>
           ) : (
             <p className="text-sm text-red-600">
